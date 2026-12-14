@@ -1,0 +1,8 @@
+[server]
+maxUploadSize = 8   # MB. 휴대폰 사진은 앱이 1600px로 줄여서 보낸다
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

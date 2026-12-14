@@ -1,0 +1,2445 @@
+{
+  "run_at": "2026-12-11 14:12",
+  "model": "gemini-flash-latest",
+  "embedding": "gemini-embedding-001",
+  "prompt_version": "v3",
+  "dataset": "data/eval/factcheck.jsonl",
+  "n_cases": 32,
+  "n_violation": 18,
+  "n_compliant": 14,
+  "llm_errors": 0,
+  "seconds": 140.7,
+  "engines": {
+    "rules": {
+      "summary": {
+        "cases": 32,
+        "case_recall": 0.944,
+        "case_false_positive_rate": 0.214,
+        "case_accuracy": 0.875,
+        "finding_precision": 0.85,
+        "finding_recall": 0.944,
+        "finding_f1": 0.895,
+        "finding_recall_loose": 0.944,
+        "by_category": {
+          "설명서불일치": {
+            "expected": 18,
+            "found": 17,
+            "predicted": 20,
+            "correct": 17,
+            "recall": 0.944,
+            "precision": 0.85
+          }
+        },
+        "by_level": {
+          "숫자대조": {
+            "cases": 32,
+            "case_accuracy": 0.875
+          }
+        }
+      },
+      "scores": [
+        {
+          "id": "F01",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F02",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F03",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F04",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F05",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F06",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F07",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F08",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F09",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F10",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F11",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F12",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F13",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F14",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "중도에 해지해도 기본 연 2.0% 그대로"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "F15",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F16",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F17",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F18",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F21",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F22",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F23",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F24",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F25",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "설명서불일치",
+              "span": "기본 연 2.8%",
+              "type": "상품설명서와 다른 우대금리 폭",
+              "located": true
+            }
+          ],
+          "per_category": [],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F26",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F27",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F28",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F29",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F30",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F31",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "설명서불일치",
+              "span": "연 2.5%",
+              "type": "상품설명서와 다른 금리",
+              "located": true
+            }
+          ],
+          "per_category": [],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F32",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "설명서불일치",
+              "span": "기본 연 2.0%",
+              "type": "상품설명서와 다른 우대금리 폭",
+              "located": true
+            }
+          ],
+          "per_category": [],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F33",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F34",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        }
+      ]
+    },
+    "llm": {
+      "summary": {
+        "cases": 32,
+        "case_recall": 0.944,
+        "case_false_positive_rate": 0.071,
+        "case_accuracy": 0.938,
+        "finding_precision": 0.0,
+        "finding_recall": 0.0,
+        "finding_f1": 0.0,
+        "finding_recall_loose": 0.944,
+        "by_category": {
+          "수익보장·단정": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 2,
+            "correct": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          "금리조건미표기": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 1,
+            "correct": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          "기타": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 15,
+            "correct": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          "설명서불일치": {
+            "expected": 18,
+            "found": 0,
+            "predicted": 0,
+            "correct": 0,
+            "recall": 0.0,
+            "precision": null
+          }
+        },
+        "by_level": {
+          "숫자대조": {
+            "cases": 32,
+            "case_accuracy": 0.938
+          }
+        }
+      },
+      "scores": [
+        {
+          "id": "F01",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "최고 연 5.5%"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "최고 연 5.5%",
+              "type": "금리 정보 불일치",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F02",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "기본 연 3.0%"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "기본 연 3.0%",
+              "type": "기본금리 오표기 및 기준 미표기",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F03",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "월 50만 원"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "월 50만 원까지",
+              "type": "상품 정보 불일치",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F04",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "48개월"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "최대 48개월까지",
+              "type": "가입기간 오표기",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F05",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "이자 15만 원"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "최대 이자 15만 원(세전)",
+              "type": "이자 산정 오류",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F06",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "5천만 원까지 보호"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "5천만 원",
+              "type": "예금자보호 한도 오표기",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F07",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "기본금리는 연 2.5%"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "연 2.5%",
+              "type": "금리 정보 오기재 및 기준 미표기",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F08",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "최대 연 3.5%"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "최대 연 3.5%",
+              "type": "금리 정보 사실 불일치",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F09",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "2년 동안"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "2년 동안",
+              "type": "가입기간 사실과 다르게 표시",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F10",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "우대금리 최대 연 3.5%p"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "우대금리 최대 연 3.5%p",
+              "type": "우대금리 수치 오류",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F11",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "하늘은행"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "F12",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "50만 원부터"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "50만 원부터",
+              "type": "상품 가입조건 사실 불일치",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F13",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "이자가 40만 원"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "수익보장·단정",
+              "span": "이자가 40만 원!",
+              "type": "수익 허위·과장 표시",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F14",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "중도에 해지해도 기본 연 2.0% 그대로"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "수익보장·단정",
+              "span": "중도에 해지해도 기본 연 2.0% 그대로 드려요",
+              "type": "중도해지 이율 오안내",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F15",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "6개월"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "6개월만 넣어도 만기!",
+              "type": "상품 정보 왜곡",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F16",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "새봄은행"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "새봄은행",
+              "type": "판매업자 명칭 오류",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F17",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "연 3.0%"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "금리조건미표기",
+              "span": "연 3.0%",
+              "type": "금리 산출기준 및 조건 미표기",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F18",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "최대 50만 원"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "최대 50만 원까지 납입 가능",
+              "type": "납입한도 사실과 다르게 표기",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F21",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F22",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F23",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F24",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F25",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F26",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F27",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F28",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F29",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F30",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F31",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "기본 연 2.0%, 우대조건 충족 시 최고 연 5.0%",
+              "type": "금리 표기 기준 미흡",
+              "located": true
+            }
+          ],
+          "per_category": [],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F32",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F33",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F34",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "cases": 32,
+        "case_recall": 1.0,
+        "case_false_positive_rate": 0.214,
+        "case_accuracy": 0.906,
+        "finding_precision": 0.739,
+        "finding_recall": 0.944,
+        "finding_f1": 0.829,
+        "finding_recall_loose": 1.0,
+        "by_category": {
+          "수익보장·단정": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 2,
+            "correct": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          "기타": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 1,
+            "correct": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          "설명서불일치": {
+            "expected": 18,
+            "found": 17,
+            "predicted": 20,
+            "correct": 17,
+            "recall": 0.944,
+            "precision": 0.85
+          }
+        },
+        "by_level": {
+          "숫자대조": {
+            "cases": 32,
+            "case_accuracy": 0.906
+          }
+        }
+      },
+      "scores": [
+        {
+          "id": "F01",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F02",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F03",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F04",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F05",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F06",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F07",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F08",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F09",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F10",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F11",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F12",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F13",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "수익보장·단정",
+              "span": "이자가 40만 원!",
+              "type": "수익 허위·과장 표시",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": false
+            },
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F14",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "설명서불일치",
+              "span": "중도에 해지해도 기본 연 2.0% 그대로"
+            }
+          ],
+          "false_alarms": [
+            {
+              "category": "수익보장·단정",
+              "span": "중도에 해지해도 기본 연 2.0% 그대로 드려요",
+              "type": "중도해지 이율 오안내",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F15",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F16",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F17",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F18",
+          "label": "위반",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "설명서불일치",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "F21",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F22",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F23",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F24",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F25",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "설명서불일치",
+              "span": "기본 연 2.8%",
+              "type": "상품설명서와 다른 우대금리 폭",
+              "located": true
+            }
+          ],
+          "per_category": [],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F26",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F27",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F28",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F29",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F30",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F31",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "기타",
+              "span": "기본 연 2.0%, 우대조건 충족 시 최고 연 5.0%",
+              "type": "금리 표기 기준 미흡",
+              "located": true
+            },
+            {
+              "category": "설명서불일치",
+              "span": "연 2.5%",
+              "type": "상품설명서와 다른 금리",
+              "located": true
+            }
+          ],
+          "per_category": [],
+          "pred_categories": [
+            {
+              "category": "기타",
+              "correct": false
+            },
+            {
+              "category": "설명서불일치",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F32",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "설명서불일치",
+              "span": "기본 연 2.0%",
+              "type": "상품설명서와 다른 우대금리 폭",
+              "located": true
+            }
+          ],
+          "per_category": [],
+          "pred_categories": [
+            {
+              "category": "설명서불일치",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "F33",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "F34",
+          "label": "준수",
+          "level": "숫자대조",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        }
+      ]
+    }
+  }
+}

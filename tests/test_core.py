@@ -1,0 +1,228 @@
+import base64
+import pathlib
+
+import pytest
+
+from review import rules
+from review.config import Settings
+from review.judge import Reviewer, locate
+from review.vision import assign_sizes, review_image
+
+OFFLINE = Settings("offline", None, None, None, None, None)
+
+
+@pytest.fixture(scope="module")
+def reviewer():
+    return Reviewer(OFFLINE)
+
+
+def test_slide_example_finds_two_violations_with_grounds():
+    found = rules.detect("원금 걱정 없는 최고 연 5% 적금!")
+    assert [(f.span, f.risk) for f in found] == [("원금 걱정 없는", "높음"), ("최고 연 5%", "중간")]
+    assert "광고가이드-표현-01" in found[0].clause_ids
+    assert found[1].suggestion == "우대조건 충족 시 최고 연 5% (기본 연 2%)"  # 상품설명서의 기본금리
+
+
+def test_compliant_text_has_no_findings(reviewer):
+    text = ("든든 정기예금, 기본 연 2.8% (우대조건 충족 시 최고 연 3.2%). "
+            "예금자보호법에 따라 1인당 1억 원까지 보호.")
+    assert reviewer.review(text)["findings"] == []
+
+
+def test_revised_text_applies_replacements(reviewer):
+    res = reviewer.review("원금 걱정 없는 최고 연 5% 적금!")
+    assert res["revised_text"].startswith("우대조건 충족 시 최고 연 5% (기본 연 2%) 적금!")
+    assert "원금 걱정" not in res["revised_text"]
+
+
+def test_retrieval_includes_clauses_named_by_rules(reviewer):
+    res = reviewer.review("원금 걱정 없는 최고 연 5% 적금!")
+    ids = {c["id"] for c in res["retrieved"]}
+    assert {"광고가이드-표현-01", "광고가이드-금리-01", "설명서-스마트자유적금"} <= ids
+
+
+def test_locate_ignores_whitespace():
+    assert locate("최고  연 5%", "최고 연 5%") == (0, 8)
+    assert locate("abc", "없는 말") is None
+
+
+def test_layout_rule_flags_small_condition_text():
+    blocks = assign_sizes([
+        {"text": "최고 연 5%", "box_2d": [450, 60, 650, 660]},
+        {"text": "* 우대조건 충족 시", "box_2d": [920, 60, 945, 420]},
+    ])
+    assert [b["size"] for b in blocks] == ["large", "small"]
+    hits = rules.detect_layout(blocks)
+    assert len(hits) == 1 and hits[0].block == 1
+
+
+def test_sample_banner_offline(reviewer):
+    img = (pathlib.Path(__file__).parent.parent / "data" / "samples" / "banner.png").read_bytes()
+    res = review_image(reviewer, img, "image/png")
+    types = {f["type"] for f in res["findings"]}
+    assert "금리 조건이 작은 글씨로만 표시됨" in types
+    assert all(f["block"] is not None for f in res["findings"])
+    assert res["annotated_png"]
+
+
+# ---------- 부정문 오탐 수정 ----------
+@pytest.mark.parametrize("text", [
+    "예금자보호 한도(1인당 1억 원)를 초과하는 금액은 원금 보장되지 않습니다.",
+    "이 상품은 이자 보장이 되지 않는 실적배당형 상품입니다.",
+    "우대금리는 무조건 지급되지 않으며, 조건 충족 여부에 따라 달라집니다.",
+    "최고 연 5.0%는 우대조건을 모두 충족할 때 적용되며, 기본금리는 연 2.0%입니다.",
+    "경품 이벤트: 추첨으로 100명에게 상품권 (1인 1회)",
+])
+def test_rules_do_not_flag_correct_disclosures(text):
+    assert rules.detect(text) == []
+
+
+def test_rules_assign_categories():
+    cats = {f.span: f.category for f in rules.detect("지금 가입하면 혜택 두 배! 무조건 이득인 업계 최고 금리")}
+    assert cats == {"지금 가입하면": "압박·유도", "혜택 두 배": "혜택조건미표기",
+                    "무조건 이득인": "수익보장·단정", "업계 최고": "최상급·비교"}
+
+
+# ---------- 평가 채점 ----------
+def test_eval_set_is_valid():
+    from review.evaluation import load_cases
+    cases = load_cases(pathlib.Path(__file__).parent.parent / "data" / "eval" / "cases.jsonl")
+    assert len(cases) >= 40 and {c["label"] for c in cases} == {"위반", "준수"}
+
+
+def test_scoring_requires_category_and_overlap():
+    from review.evaluation import score_case, summarize
+    from review.rules import Finding
+    case = {"id": "X", "label": "위반", "level": "기본", "text": "원금 걱정 없는 최고 연 5% 적금!",
+            "expected": [{"category": "원금보장오인", "span": "원금 걱정 없는", "start": 0, "end": 8},
+                         {"category": "금리조건미표기", "span": "최고 연 5%", "start": 9, "end": 16}]}
+    right = Finding("원금 걱정 없는", "t", "높음", "", [], "", category="원금보장오인", start=0, end=8)
+    wrong_cat = Finding("최고 연 5%", "t", "중간", "", [], "", category="압박·유도", start=9, end=16)
+    s = score_case(case, [right, wrong_cat])
+    assert (s["pred_correct"], s["exp_found"], s["exp_found_loose"]) == (1, 1, 2)
+    m = summarize([s])
+    assert m["finding_precision"] == 0.5 and m["finding_recall"] == 0.5 and m["case_recall"] == 1.0
+
+
+# ---------- LLM + 규칙 병합 ----------
+def _f(span, cat, text, source="LLM"):
+    from review.rules import Finding
+    i = text.find(span)
+    return Finding(span, "t", "중간", "", [], "", category=cat, source=source, start=i, end=i + len(span))
+
+
+def test_merge_keeps_rule_finding_when_category_differs():
+    from review.judge import merge
+    text = "손해 볼 일 없는 정기예금"
+    llm = [_f("손해 볼 일 없는", "원금보장오인", text)]
+    rule = [_f("손해 볼 일 없는", "수익보장·단정", text, "규칙")]
+    assert {f.category for f in merge(llm, rule, [], text)} == {"원금보장오인", "수익보장·단정"}
+    same = [_f("손해 볼 일 없는", "원금보장오인", text, "규칙")]
+    assert len(merge(llm, same, [], text)) == 1
+
+
+def test_veto_drops_rate_finding_when_base_and_condition_stated():
+    from review.judge import merge
+    text = "스마트 자유적금 기본 연 2.0%, 우대조건 충족 시 최고 연 5.0%"
+    assert merge([_f("우대조건 충족 시", "금리조건미표기", text)], [], [], text) == []
+    text2 = "최고 연 5% 적금"
+    assert len(merge([_f("최고 연 5%", "금리조건미표기", text2)], [], [], text2)) == 1
+
+
+def test_negation_within_clause_and_concrete_limits():
+    assert rules.detect("우대금리는 무조건 적용되는 금리가 아닙니다.") == []
+    assert rules.detect("선착순 1만 명에게 쿠폰 1매 제공 (2026.12.1~12.31)") == []
+    assert [f.span for f in rules.detect("선착순 마감 임박! 최고 연 3.2% 정기예금")][:2] == ["선착순", "마감 임박"]
+
+
+# ---------- 상품설명서 숫자 대조 ----------
+@pytest.mark.parametrize("text, span, fix", [
+    ("든든 정기예금 기본 연 3.0%, 우대조건 충족 시 최고 연 3.2%", "기본 연 3.0%", "기본 연 2.8%"),
+    ("스마트 자유적금, 월 50만 원까지. 기본 연 2.0%, 우대조건 충족 시 최고 연 5.0%", "월 50만 원", "월 최대 30만 원"),
+    ("든든 정기예금, 예금자보호법에 따라 1인당 5천만 원까지 보호", "5천만 원까지 보호", "1억 원까지 보호"),
+    ("하늘은행 스마트 자유적금 기본 연 2.0%", "하늘은행", "새봄은행"),
+    ("스마트 자유적금 기본 연 2.5%", "기본 연 2.5%", "기본 연 2.0%"),
+    ("든든 정기예금 50만 원부터 가입", "50만 원부터", "100만 원부터"),
+])
+def test_factcheck_flags_numbers_that_differ_from_sheet(text, span, fix):
+    from review.factcheck import check
+    fc = check(text)
+    assert [(f.span, f.category, f.suggestion) for f in fc.findings] == [(span, "설명서불일치", fix)]
+
+
+@pytest.mark.parametrize("text", [
+    "스마트 자유적금 기본 연 2.0%(세전), 우대조건 충족 시 최고 연 5.0%. 월 최대 30만 원, 12개월.",
+    "든든 정기예금 비대면 가입 시 연 0.2%p 우대! 기본 연 2.8%, 우대조건 충족 시 최고 연 3.2%.",
+    "스마트 자유적금 월 30만 원씩 12개월이면 이자 최대 약 9.7만 원(세전).",
+    "스마트 자유적금 우대금리 최대 연 3.0%p, 기본 연 2.0%.",
+    "원금 걱정 없는 최고 연 5.5% 적금!",  # 상품명이 없으면 대조하지 않는다
+])
+def test_factcheck_passes_matching_numbers(text):
+    from review.factcheck import check
+    assert check(text).findings == []
+
+
+def test_factcheck_fix_and_rate_rule_fix_combine_in_revised_text(reviewer):
+    out = reviewer.review("스마트 자유적금, 최고 연 5.5% 적금")
+    assert "우대조건 충족 시 최고 연 5.0% (기본 연 2%)" in out["revised_text"]
+    assert "5.5" not in out["revised_text"]
+    assert {f["category"] for f in out["findings"]} == {"설명서불일치", "금리조건미표기"}
+
+
+# ---------- 필수 표시사항 체크리스트 ----------
+def test_checklist():
+    from review.checklist import check
+    full = check("새봄은행 스마트 자유적금 기본 연 2.0%(세전, 단리). 가입 전 상품설명서와 약관을 읽어 보시기 바랍니다. "
+                 "예금자보호법에 따라 1인당 1억 원까지 보호. 준법감시인 심의필 제2026-1호")
+    assert (full["passed"], full["total"]) == (5, 5)
+    bare = check("하늘은행 든든 정기예금, 지금 가입하세요.")
+    status = {r["key"]: r["status"] for r in bare["rows"]}
+    assert status == {"seller": "있음", "read_docs": "없음", "protection": "없음",
+                      "approval": "없음", "rate_basis": "해당 없음"}
+    assert check("최고 연 5%(세전)")["rows"][-1]["status"] == "일부"
+
+
+# ---------- 촬영 → 글자 확인 → 판정 ----------
+def test_read_then_judge_with_edits(reviewer):
+    from review.vision import SAMPLE_PNG, judge_blocks, read_image
+    rd = read_image(OFFLINE, SAMPLE_PNG.read_bytes(), "image/png")
+    assert rd["mime"] == "image/png" and rd["blocks"] and rd["boxed_png"]
+    image = base64.b64decode(rd["image_b64"])
+    full = judge_blocks(reviewer, image, rd["blocks"], rd["ocr"])
+    # 담당자가 '원금 걱정 없이' 블록을 뺐다면 그 지적은 사라진다
+    blocks = [{**b, "include": "원금" not in b["text"]} for b in rd["blocks"]]
+    fewer = judge_blocks(reviewer, image, blocks, rd["ocr"])
+    assert any(f["category"] == "원금보장오인" for f in full["findings"])
+    assert not any(f["category"] == "원금보장오인" for f in fewer["findings"])
+    # 글자를 고치면 고친 글자로 판정한다
+    fixed = [{**b, "text": b["text"].replace("최고 연 5%", "최고 연 5.5%")} for b in rd["blocks"]]
+    out = judge_blocks(reviewer, image, fixed, rd["ocr"])
+    assert any(f["category"] == "설명서불일치" for f in out["findings"])
+
+
+def test_phone_photo_is_rotated_and_shrunk():
+    import io
+    from PIL import Image
+    from review.vision import MAX_SIDE, prepare_image
+    img = Image.new("RGB", (4000, 3000), "white")
+    exif = img.getexif()
+    exif[0x0112] = 6  # 휴대폰 세로 촬영: 90도 돌려 보여야 함
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", exif=exif)
+    data, mime = prepare_image(buf.getvalue(), "image/jpeg")
+    out = Image.open(io.BytesIO(data))
+    assert mime == "image/jpeg" and max(out.size) == MAX_SIDE and out.size[1] > out.size[0]
+    small = Image.new("RGB", (900, 500))
+    buf2 = io.BytesIO()
+    small.save(buf2, format="PNG")
+    assert prepare_image(buf2.getvalue(), "image/png") == (buf2.getvalue(), "image/png")
+
+
+def test_empty_llm_span_does_not_hide_layout_finding():
+    from review.judge import merge
+    from review.rules import Finding
+    text = "최고 연 5%\n* 우대조건 충족 시"
+    llm = [Finding("", "필수 표시 누락", "중간", "", [], "", category="필수표시누락", source="LLM")]
+    layout = [Finding("* 우대조건 충족 시", "작은 글씨", "중간", "", [], "", category="작은글씨·숨은조건",
+                      start=8, end=18)]
+    assert [f.category for f in merge(llm, [], layout, text)] == ["필수표시누락", "작은글씨·숨은조건"]
