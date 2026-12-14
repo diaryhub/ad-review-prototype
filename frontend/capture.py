@@ -55,10 +55,12 @@ export default function(component) {
     const z = zone(), el = input();
     return document.visibilityState === 'visible' && z && el && z.getAttribute('aria-disabled') !== 'true' && !el.disabled;
   };
+  const busy = () => !!document.querySelector('[data-testid="stStatusWidgetRunningIcon"], [data-testid="stStatusWidgetRunningManIcon"], [data-testid="stSpinner"]');
   const started = () => {
     const r = root();
-    // 파일이 붙었거나, 다음 단계로 넘어갔거나(업로더 사라짐), 서버가 오류를 보여 주면 더 넘기지 않는다
-    return !r || r.querySelector('[data-testid="stFileUploaderFile"]')
+    // 파일이 붙었거나(stFileChip), 다음 단계로 넘어갔거나(업로더 사라짐), 서버가 일하는 중이거나,
+    // 오류를 보여 주면 더 넘기지 않는다. 다시 넘기면 진행 중인 글자 읽기가 끊긴다.
+    return !r || r.querySelector('[data-testid="stFileChip"]') || busy()
       || document.querySelector('.st-key-img_err, [data-testid="stException"]');
   };
 
@@ -111,11 +113,12 @@ CSS = """
     padding: 18px; justify-content: center; border-width: 2px;
   }}
   .st-key-{key} [data-testid="stFileUploaderDropzoneInstructions"] {{ display: none; }}
-  .st-key-{key} [data-testid="stFileUploaderDropzone"] button {{
+  /* 파일 칩의 지우기 버튼은 빼고, 사진 고르기 버튼에만 적용 */
+  .st-key-{key} [data-testid="stFileUploaderDropzone"] button:not([data-testid="stFileChips"] button) {{
     width: 100%; min-height: 52px; font-size: 0;  /* 기본 'Upload' 글자 대신 아래 글자를 보인다 */
   }}
-  .st-key-{key} [data-testid="stFileUploaderDropzone"] button > * {{ display: none; }}
-  .st-key-{key} [data-testid="stFileUploaderDropzone"] button::after {{
+  .st-key-{key} [data-testid="stFileUploaderDropzone"] button:not([data-testid="stFileChips"] button) > * {{ display: none; }}
+  .st-key-{key} [data-testid="stFileUploaderDropzone"] button:not([data-testid="stFileChips"] button)::after {{
     content: "📷 사진 찍기"; font-size: 1.15rem; font-weight: 700;
   }}
 </style>

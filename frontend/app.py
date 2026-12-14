@@ -266,13 +266,16 @@ STEPS = ["① 촬영·업로드", "② 글자 확인", "③ 판정"]
 
 def start_read(data: bytes, name: str, mime: str) -> None:
     """새 사진이 들어오면 바로 글자를 읽는다 (판정은 담당자 확인 뒤에)."""
-    ss.img_hash, ss.image_result, ss.img_error = hashlib.sha1(data).hexdigest(), None, None
+    ss.image_result, ss.img_error = None, None
     with st.spinner("사진에서 글자를 읽는 중… (5~15초)"):
         ss.img_read, ss.img_error = attempt(engine.read_image, data, name, mime)
+    # 다 읽은 뒤에만 '읽은 사진'으로 기록한다. 읽는 도중 화면이 다시 그려져 끊기면
+    # 다음 번에 같은 사진을 다시 읽는다 (예전에는 기록만 남고 멈춰 있었다).
     if ss.img_error:
-        # 업로더를 비워 다시 찍을 수 있게 한다 (비우지 않으면 같은 사진을 매번 다시 읽으려 한다)
         ss.img_hash = None
-        ss.cam_key += 1
+        ss.cam_key += 1  # 업로더를 비워 다시 찍을 수 있게
+    else:
+        ss.img_hash = hashlib.sha1(data).hexdigest()
 
 
 def reset_image() -> None:
