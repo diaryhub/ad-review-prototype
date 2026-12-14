@@ -79,6 +79,7 @@ ss.setdefault("ad_text", SAMPLES["슬라이드 예시"])
 ss.setdefault("img_read", None)   # ② 글자 확인 단계 데이터
 ss.setdefault("img_hash", None)   # 지금 읽은 사진 (같은 사진을 다시 읽지 않게)
 ss.setdefault("cam_key", 0)       # 카메라·업로드 위젯 초기화용
+ss.setdefault("img_error", None)  # 글자 읽기 실패 문구 (다시 그린 뒤에도 보이게)
 
 
 # ---------- 공통 표시 ----------
@@ -178,13 +179,26 @@ def retrieved_table(result: dict) -> None:
             hide_index=True, width="stretch")
 
 
+def attempt(fn, *args):
+    """엔진 호출 → (결과, 오류 문구). 어떤 오류도 화면 전체를 깨뜨리지 않게 문구로 바꾼다.
+
+    EngineError를 클래스로만 잡으면, 코드가 바뀌어 모듈을 다시 읽은 뒤 캐시에 남은 엔진이
+    옛 EngineError를 던질 때 놓친다(Streamlit Cloud에서 실제로 발생). 그래서 이름으로도 확인한다.
+    """
+    try:
+        return fn(*args), None
+    except Exception as e:
+        if isinstance(e, EngineError) or type(e).__name__ == "EngineError":
+            return None, str(e)
+        return None, f"처리 중 오류가 났어요: {type(e).__name__}: {e}"
+
+
 def run(fn, *args):
     """엔진 호출. 실패하면 화면에 오류를 보여 주고 None."""
-    try:
-        return fn(*args)
-    except EngineError as e:
-        st.error(str(e))
-        return None
+    result, err = attempt(fn, *args)
+    if err:
+        st.error(err)
+    return result
 
 
 def summary_chips(res: dict) -> None:
@@ -252,9 +266,13 @@ STEPS = ["① 촬영·업로드", "② 글자 확인", "③ 판정"]
 
 def start_read(data: bytes, name: str, mime: str) -> None:
     """새 사진이 들어오면 바로 글자를 읽는다 (판정은 담당자 확인 뒤에)."""
-    ss.img_hash, ss.image_result = hashlib.sha1(data).hexdigest(), None
+    ss.img_hash, ss.image_result, ss.img_error = hashlib.sha1(data).hexdigest(), None, None
     with st.spinner("사진에서 글자를 읽는 중… (5~15초)"):
-        ss.img_read = run(engine.read_image, data, name, mime)
+        ss.img_read, ss.img_error = attempt(engine.read_image, data, name, mime)
+    if ss.img_error:
+        # 업로더를 비워 다시 찍을 수 있게 한다 (비우지 않으면 같은 사진을 매번 다시 읽으려 한다)
+        ss.img_hash = None
+        ss.cam_key += 1
 
 
 def reset_image() -> None:
@@ -271,6 +289,12 @@ with tab_image:
 
     # ① 촬영·업로드
     if not ss.img_read:
+        if h and not h.get("vision"):
+            st.warning("지금은 사진 글자를 읽는 AI가 꺼져 있어 🧪 샘플 배너만 시험할 수 있어요. "
+                       "Streamlit Cloud라면 앱 설정 → Secrets에 `GEMINI_API_KEY = \"키\"`를 넣어 주세요.")
+        if ss.img_error:
+            with st.container(key="img_err"):  # 촬영 버튼 스크립트가 이 표시를 보고 다시 올리기를 멈춘다
+                st.error(ss.img_error)
         source = st.segmented_control("입력 방법", ["📷 사진 찍기", "🖼️ 파일", "🧪 샘플 배너"],
                                       default="📷 사진 찍기", key="img_source", label_visibility="collapsed")
         if source == "🖼️ 파일":

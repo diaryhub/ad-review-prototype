@@ -57,7 +57,9 @@ export default function(component) {
   };
   const started = () => {
     const r = root();
-    return !r || r.querySelector('[data-testid="stFileUploaderFile"]');  // 파일이 붙었거나 다음 단계로 넘어감
+    // 파일이 붙었거나, 다음 단계로 넘어갔거나(업로더 사라짐), 서버가 오류를 보여 주면 더 넘기지 않는다
+    return !r || r.querySelector('[data-testid="stFileUploaderFile"]')
+      || document.querySelector('.st-key-img_err, [data-testid="stException"]');
   };
 
   const deliver = (file, attempt) => {

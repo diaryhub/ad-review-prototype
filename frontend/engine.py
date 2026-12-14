@@ -10,6 +10,7 @@ auto는 API 서버가 응답하면 API, 아니면 앱 내장 엔진을 쓴다.
 from __future__ import annotations
 
 import base64
+import hashlib
 import os
 
 import httpx
@@ -116,7 +117,9 @@ class LocalEngine:
 
 
 @st.cache_resource(show_spinner="규정 색인을 준비하는 중… (처음 한 번)")
-def _local_engine() -> LocalEngine:
+def _local_engine(provider: str, key_tag: str) -> LocalEngine:
+    """설정(모드·키)이 바뀌면 새로 만든다. 앱이 이미 떠 있는 동안 Secrets에 키를 넣어도 반영되게 하려는 것.
+    키 자체가 아니라 키의 지문(key_tag)만 캐시 구분에 쓴다."""
     return LocalEngine()
 
 
@@ -133,4 +136,7 @@ def get_engine() -> ApiEngine | LocalEngine:
     url = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
     if mode == "api" or (mode == "auto" and _api_alive(url)):
         return ApiEngine(url)
-    return _local_engine()
+    from review.config import load_settings
+    s = load_settings()
+    key_tag = hashlib.sha256((s.api_key or "").encode()).hexdigest()[:12]
+    return _local_engine(s.provider, key_tag)
