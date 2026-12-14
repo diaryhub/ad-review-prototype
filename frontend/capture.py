@@ -3,9 +3,10 @@
 Streamlit 기본 파일 올리기(st.file_uploader)를 그대로 쓰고, 그 입력 칸에만
 capture="environment" · accept="image/*"를 붙여 누르면 뒤 카메라 앱이 바로 열리게 한다.
 
-- 사진은 Streamlit의 일반 업로드(HTTP)로 올라간다. 카메라 앱을 쓰는 동안 페이지가 백그라운드로 가서
-  서버와의 실시간 연결이 끊겼다가 다시 붙어도 업로드가 사라지지 않는다.
-  (처음 버전은 사진을 실시간 연결로 바로 보내서, 연결이 다시 붙기 전에 보내면 사진이 사라질 수 있었다.)
+- 카메라 앱을 쓰는 동안 페이지가 백그라운드로 가서 서버와의 실시간 연결이 끊긴다. 돌아온 직후에는
+  다시 연결하는 중이라 업로더가 잠깐 비활성화되고, 그 순간 넘어온 사진은 버려진다
+  (삼성 인터넷에서 실제로 확인됨: 버튼이 0.5초쯤 흐려졌다 돌아오고 사진은 안 올라감).
+  그래서 사진을 브라우저에 잡아 두었다가 연결이 안정되면 업로더에 넘기고, 업로드가 시작되지 않으면 다시 넘긴다.
 - 사진 파일을 받는 방식이라 HTTPS가 아니어도 된다.
 - 큰 사진은 서버(review.vision.prepare_image)에서 회전 보정 후 1600px로 줄인다.
 """
@@ -14,21 +15,88 @@ from __future__ import annotations
 
 import streamlit as st
 
-# 앱 문서에 직접 붙는 스크립트(스타일 격리 끔): 지정한 업로더의 입력 칸 속성을 바꾸고,
-# Streamlit이 화면을 다시 그려 속성이 지워지면 다시 붙인다.
-JS = """
+# 앱 문서에 직접 붙는 스크립트(스타일 격리 끔).
+# 1) 지정한 업로더의 입력 칸에 capture·accept를 붙인다 (Streamlit이 다시 그려도 다시 붙인다).
+# 2) 카메라 앱에서 돌아오는 순간에는 서버 연결이 끊겨 다시 붙는 중이라 업로더가 잠깐 비활성화되고,
+#    그때 받은 사진은 버려진다. 그래서 사진을 브라우저에 잡아 두었다가, 페이지가 보이고 업로더가
+#    1.2초 이상 계속 활성 상태일 때 다시 넘긴다. 업로드가 시작되지 않으면 3번까지 다시 넘긴다.
+JS = r"""
 export default function(component) {
-  const { data } = component;
-  const sel = `.st-key-${data.key} input[type=file]`;
+  const { data, parentElement } = component;
+  const key = data.key;
+  const root = () => document.querySelector(`.st-key-${key}`);
+  const input = () => document.querySelector(`.st-key-${key} input[type=file]`);
+  const zone = () => document.querySelector(`.st-key-${key} [data-testid="stFileUploaderDropzone"]`);
+
   const apply = () => {
-    document.querySelectorAll(sel).forEach((input) => {
-      if (input.getAttribute('capture') !== 'environment') input.setAttribute('capture', 'environment');
-      if (input.getAttribute('accept') !== 'image/*') input.setAttribute('accept', 'image/*');
-    });
+    const el = input();
+    if (!el) return;
+    if (el.getAttribute('capture') !== 'environment') el.setAttribute('capture', 'environment');
+    if (el.getAttribute('accept') !== 'image/*') el.setAttribute('accept', 'image/*');
   };
   apply();
   const observer = new MutationObserver(apply);
   observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['accept', 'capture'] });
+
+  const state = (window.__camCapture = window.__camCapture || {});
+  const showStatus = (text) => {
+    const r = root();
+    if (!r) return;
+    let el = r.querySelector('.cam-status');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'cam-status';
+      el.style.cssText = 'margin-top:6px;font-size:.9rem;opacity:.8;';
+      r.appendChild(el);
+    }
+    el.textContent = text || '';
+  };
+  const ready = () => {
+    const z = zone(), el = input();
+    return document.visibilityState === 'visible' && z && el && z.getAttribute('aria-disabled') !== 'true' && !el.disabled;
+  };
+  const started = () => {
+    const r = root();
+    return !r || r.querySelector('[data-testid="stFileUploaderFile"]');  // 파일이 붙었거나 다음 단계로 넘어감
+  };
+
+  const deliver = (file, attempt) => {
+    let okSince = null;
+    const timer = setInterval(() => {
+      if (!ready()) { okSince = null; showStatus('사진을 받았어요. 서버 연결을 기다리는 중…'); return; }
+      okSince = okSince || Date.now();
+      if (Date.now() - okSince < 1200) return;
+      clearInterval(timer);
+      const el = input();
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      el.files = dt.files;
+      const ev = new Event('change', { bubbles: true });
+      ev.__camDelivered = true;
+      showStatus('사진을 올리는 중…');
+      el.dispatchEvent(ev);
+      setTimeout(() => {
+        if (started()) { showStatus(''); return; }
+        if (attempt < 3) deliver(file, attempt + 1);
+        else showStatus('사진을 올리지 못했어요. 다시 찍거나 🖼️ 파일로 올려 주세요.');
+      }, 6000);
+    }, 200);
+  };
+
+  if (!state[key]) {
+    state[key] = true;
+    // 캡처 단계에서 먼저 받아, 원래 업로더에는 연결이 안정된 뒤에 넘긴다
+    document.addEventListener('change', (ev) => {
+      const el = ev.target;
+      if (ev.__camDelivered || !el || !el.matches || !el.matches(`.st-key-${key} input[type=file]`)) return;
+      const file = el.files && el.files[0];
+      if (!file) return;
+      ev.stopImmediatePropagation();
+      ev.stopPropagation();
+      showStatus('사진을 받았어요. 올릴 준비 중…');
+      deliver(file, 1);
+    }, true);
+  }
   return () => observer.disconnect();
 }
 """

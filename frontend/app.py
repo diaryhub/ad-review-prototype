@@ -219,7 +219,9 @@ with st.sidebar:
 st.title("광고·문구 심의")
 st.caption("광고 문구나 배너 캡처를 넣으면 관련 규정을 찾아 위반 소지가 있는 구간, 근거 조항, 수정안을 보여 줍니다.")
 
-tab_text, tab_image, tab_regs, tab_eval = st.tabs(["📝 문구 심의", "🖼️ 이미지 심의", "📚 규정 문서", "📊 평가 결과"])
+# 선택한 탭을 서버와 주소(?tab=)에 기억한다: 카메라 앱에서 돌아와 다시 연결되거나 페이지가 새로 열려도 같은 탭
+tab_text, tab_image, tab_regs, tab_eval = st.tabs(["📝 문구 심의", "🖼️ 이미지 심의", "📚 규정 문서", "📊 평가 결과"],
+                                                  key="tab", on_change="rerun", bind="query-params")
 
 with tab_text:
     cols = st.columns(len(SAMPLES) + 2)
