@@ -17,7 +17,7 @@ from review.vision import SAMPLE_PNG, VisionUnavailable, judge_blocks, read_imag
 
 log = logging.getLogger("review")
 settings = load_settings()
-MAX_IMAGE = 8 * 1024 * 1024
+MAX_IMAGE = 25 * 1024 * 1024  # 휴대폰 원본 사진 (서버에서 1600px로 줄임)
 
 
 @lru_cache(maxsize=1)
@@ -38,7 +38,7 @@ class JudgeRequest(BaseModel):
 async def _image(file: UploadFile) -> tuple[bytes, str]:
     data = await file.read()
     if len(data) > MAX_IMAGE:
-        raise HTTPException(413, "이미지는 8MB 이하만 올릴 수 있어요.")
+        raise HTTPException(413, "이미지는 25MB 이하만 올릴 수 있어요.")
     mime = file.content_type or "image/png"
     if not mime.startswith("image/"):
         raise HTTPException(415, "이미지 파일(PNG, JPG)만 올릴 수 있어요.")

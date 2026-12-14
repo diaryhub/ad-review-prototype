@@ -15,7 +15,7 @@ import os
 import httpx
 import streamlit as st
 
-MAX_IMAGE = 8 * 1024 * 1024
+MAX_IMAGE = 25 * 1024 * 1024  # 휴대폰 원본 사진 (서버에서 1600px로 줄임)
 
 
 class EngineError(Exception):
@@ -107,7 +107,7 @@ class LocalEngine:
     def read_image(self, data: bytes, name: str, mime: str) -> dict:
         from review.vision import read_image
         if len(data) > MAX_IMAGE:
-            raise EngineError("이미지는 8MB 이하만 올릴 수 있어요.")
+            raise EngineError("이미지는 25MB 이하만 올릴 수 있어요.")
         return self._guard(read_image, self.settings, data, mime)
 
     def judge_image(self, read: dict, blocks: list[dict]) -> dict:

@@ -15,7 +15,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # Streamlit Cloud에서도 review 패키지를 찾게 한다
 
-from capture import camera_app_button  # noqa: E402
+from capture import camera_uploader  # noqa: E402
 from engine import EngineError, get_engine, secrets_to_env  # noqa: E402
 
 secrets_to_env()  # review 설정을 읽기 전에 Secrets의 API 키를 환경 변수로
@@ -282,11 +282,11 @@ with tab_image:
                 st.rerun()
         else:
             # 휴대폰 기본 카메라 앱을 연다 (웹페이지가 카메라를 직접 켜지 않으므로 HTTPS가 아니어도 된다)
-            photo = camera_app_button(key=f"capture{ss.cam_key}")
+            photo = camera_uploader(f"capture{ss.cam_key}", ["png", "jpg", "jpeg", "webp"])
             st.caption("버튼을 누르면 휴대폰 카메라 앱이 열립니다. 광고 부분이 화면에 꽉 차게, 반사 없이 정면에서 찍어 주세요. "
                        "카카오톡 안에서 열면 카메라가 안 열릴 수 있으니 크롬·삼성 인터넷으로 열어 주세요.")
-            if photo and hashlib.sha1(photo[0]).hexdigest() != ss.img_hash:
-                start_read(*photo)
+            if photo and hashlib.sha1(photo.getvalue()).hexdigest() != ss.img_hash:
+                start_read(photo.getvalue(), photo.name, photo.type or "image/jpeg")
                 st.rerun()
 
     rd = ss.img_read
