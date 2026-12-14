@@ -15,6 +15,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # Streamlit Cloud에서도 review 패키지를 찾게 한다
 
+from capture import camera_app_button  # noqa: E402
 from engine import EngineError, get_engine, secrets_to_env  # noqa: E402
 
 secrets_to_env()  # review 설정을 읽기 전에 Secrets의 API 키를 환경 변수로
@@ -268,12 +269,9 @@ with tab_image:
 
     # ① 촬영·업로드
     if not ss.img_read:
-        # 기본값을 두지 않는다: 카메라는 담당자가 고른 뒤에 켜야 페이지를 열자마자 권한을 묻지 않는다
-        source = st.segmented_control("입력 방법", ["📷 카메라", "🖼️ 파일", "🧪 샘플 배너"],
-                                      key="img_source", label_visibility="collapsed")
-        if source is None:
-            st.caption("입력 방법을 고르세요. 휴대폰에서는 📷 카메라로 광고물을 바로 찍을 수 있어요.")
-        elif source == "🖼️ 파일":
+        source = st.segmented_control("입력 방법", ["📷 사진 찍기", "🖼️ 파일", "🧪 샘플 배너"],
+                                      default="📷 사진 찍기", key="img_source", label_visibility="collapsed")
+        if source == "🖼️ 파일":
             up = st.file_uploader("광고 이미지", type=["png", "jpg", "jpeg", "webp"], key=f"up{ss.cam_key}")
             if up and hashlib.sha1(up.getvalue()).hexdigest() != ss.img_hash:
                 start_read(up.getvalue(), up.name, up.type or "image/png")
@@ -282,13 +280,13 @@ with tab_image:
             if st.button("샘플 배너로 시험", type="primary"):
                 start_read(SAMPLE_BANNER.read_bytes(), "banner.png", "image/png")
                 st.rerun()
-        elif source == "📷 카메라":
-            st.caption("광고 부분이 화면에 꽉 차게, 반사 없이 정면에서 찍어 주세요. "
-                       "휴대폰에서는 카메라 화면의 전환 버튼으로 뒤 카메라를 고를 수 있어요.")
-            shot = st.camera_input("광고물 촬영", resolution="1080p", key=f"cam{ss.cam_key}",
-                                   label_visibility="collapsed")
-            if shot and hashlib.sha1(shot.getvalue()).hexdigest() != ss.img_hash:
-                start_read(shot.getvalue(), "camera.jpg", shot.type or "image/jpeg")
+        else:
+            # 휴대폰 기본 카메라 앱을 연다 (웹페이지가 카메라를 직접 켜지 않으므로 HTTPS가 아니어도 된다)
+            photo = camera_app_button(key=f"capture{ss.cam_key}")
+            st.caption("버튼을 누르면 휴대폰 카메라 앱이 열립니다. 광고 부분이 화면에 꽉 차게, 반사 없이 정면에서 찍어 주세요. "
+                       "카카오톡 안에서 열면 카메라가 안 열릴 수 있으니 크롬·삼성 인터넷으로 열어 주세요.")
+            if photo and hashlib.sha1(photo[0]).hexdigest() != ss.img_hash:
+                start_read(*photo)
                 st.rerun()
 
     rd = ss.img_read

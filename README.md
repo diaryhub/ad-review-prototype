@@ -18,7 +18,7 @@
 | 판정 엔진: 검색 → LLM JSON 판정 → 구간 위치 | `review/judge.py` |
 | 이미지 심의: 사진 다듬기 → Vision LLM 글자·위치 판독 → 확인·수정 → 판정, 번호 표시 | `review/vision.py` |
 | API (FastAPI, 8000) | `review/api.py` — `POST /review/text`, `POST /image/read`, `POST /image/judge`, `POST /review/image`(한 번에), `GET /regulations` |
-| 화면 (Streamlit, 8501) | `frontend/app.py`, 엔진 연결 `frontend/engine.py` (API 서버 또는 앱 내장) |
+| 화면 (Streamlit, 8501) | `frontend/app.py`, 엔진 연결 `frontend/engine.py` (API 서버 또는 앱 내장), 카메라 앱 촬영 버튼 `frontend/capture.py` |
 | 샘플 가상 배너 | `data/samples/banner.png` (`scripts/make_sample_banner.py`로 다시 생성) |
 
 ## 실행
@@ -41,11 +41,14 @@ python -m venv .venv
 
 이미지 탭은 **① 촬영·업로드 → ② 글자 확인 → ③ 판정** 순서입니다.
 
-1. **촬영**: 휴대폰 카메라로 광고물을 찍습니다(파일 올리기, 샘플 배너도 가능). 사진은 회전 정보를 반영하고 긴 변 1600px로 줄여서 보냅니다.
+1. **촬영**: **📷 사진 찍기**를 누르면 휴대폰 **기본 카메라 앱**이 열립니다(파일 올리기, 샘플 배너도 가능). 찍은 사진은 휴대폰 안에서 회전을 바로잡고 긴 변 1600px JPEG로 줄여서 올립니다(5MB 사진 → 수백 KB).
 2. **글자 확인**: Vision LLM이 읽은 글자 블록을 사진 위 파란 번호와 표로 보여 줍니다. 잘못 읽은 글자는 고치고, 배경 간판처럼 광고와 관계없는 블록은 뺍니다. 숫자 대조와 체크리스트는 이 단계에서 바로 미리 보여 줍니다(AI 호출 없음).
 3. **판정**: 확인한 글자로 판정하고 사진에 지적 번호를 그립니다. 뺀 블록을 제외하고 글자 크기를 다시 비교합니다.
 
-휴대폰 브라우저는 **HTTPS 주소에서만 카메라를 열어 줍니다.** Streamlit Community Cloud(`…streamlit.app`)는 HTTPS라서 그대로 됩니다. 같은 와이파이에서 PC 주소(`http://192.168…`)로 접속하면 카메라가 막히니, 이때는 파일 올리기에서 휴대폰의 "사진 찍기"를 고르세요.
+웹페이지가 카메라를 직접 켜지 않고 기본 카메라 앱으로 찍은 **사진 파일을 받는 방식**(`<input type="file" capture="environment">`)이라 HTTPS가 아니어도 됩니다. Streamlit Cloud 주소는 물론, 같은 와이파이에서 PC 주소(`http://192.168…:8501`)로 접속해도 찍을 수 있습니다. 기본 카메라의 자동 초점·플래시·고해상도를 그대로 써서 작은 글씨를 읽는 데도 유리합니다.
+
+- 카카오톡 같은 앱 안의 브라우저에서는 카메라가 안 열릴 수 있습니다. 링크를 **크롬이나 삼성 인터넷으로 열어** 주세요.
+- 기종에 따라 "카메라 / 파일" 선택 창이 먼저 뜰 수 있습니다. 카메라를 고르면 됩니다.
 
 ### Streamlit Cloud에 올리기
 
