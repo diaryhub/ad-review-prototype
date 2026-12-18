@@ -28,7 +28,8 @@ from review.config import Settings, load_settings  # noqa: E402
 from review.evaluation import load_cases, score_case, summarize  # noqa: E402
 from review.judge import PROMPT_VERSION, Reviewer, findings_from_json, merge, rule_hints  # noqa: E402
 
-ENGINE_NAMES = {"rules": "규칙만", "llm": "LLM만", "hybrid": "LLM + 규칙"}
+ENGINE_NAMES = {"rules": "규칙만", "llm": "LLM만", "hybrid": "LLM + 규칙",
+                "photo": "사진 → 판정", "gold": "정답 글자 → 판정"}  # 뒤의 둘은 사진 평가 (evaluate_photos.py)
 
 
 def run_case(reviewer: Reviewer, case: dict, cache_dir: Path | None) -> dict:

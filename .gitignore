@@ -5,3 +5,4 @@ __pycache__/
 .pytest_cache/
 .eval_cache/
 .streamlit/secrets.toml
+data/eval/photo/inbox/

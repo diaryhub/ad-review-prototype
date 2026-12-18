@@ -25,7 +25,8 @@ from review import checklist, factcheck  # noqa: E402
 SAMPLE_BANNER = ROOT / "data" / "samples" / "banner.png"
 SIZE_KO = {"large": "큰 글씨", "medium": "보통", "small": "작은 글씨"}
 REPORTS = ROOT / "reports"
-ENGINE_NAMES = {"rules": "규칙만", "llm": "LLM만", "hybrid": "LLM + 규칙"}
+ENGINE_NAMES = {"rules": "규칙만", "llm": "LLM만", "hybrid": "LLM + 규칙",
+                "photo": "사진 → 판정", "gold": "정답 글자 → 판정"}  # 뒤의 둘은 사진 평가 (evaluate_photos.py)
 NL = chr(10)
 SAMPLES = {
     "슬라이드 예시": "원금 걱정 없는 최고 연 5% 적금!",
@@ -384,7 +385,9 @@ with tab_regs:
 SET_LABELS = {"cases": "개발 세트",
               "factcheck": "숫자 대조 세트",
               "holdout": "검증 세트 1 (사용함)",
-              "holdout2": "검증 세트 2 (봉인)"}
+              "holdout2": "검증 세트 2 (봉인)",
+              "photo": "사진 세트 (직접 촬영)",
+              "photo_synth": "합성 사진 (흐름 확인용)"}
 SEALED = {"holdout2"}  # 틀린 목록을 보지 않는 세트: 점수만 보여 준다 (data/eval/README.md)
 
 
@@ -414,6 +417,21 @@ with tab_eval:
 
         def p(x):
             return None if x is None else round(x * 100)
+
+        if rep.get("kind") == "photo":
+            o = rep["ocr"]
+            st.markdown("**사진 평가**: 같은 광고를 ① 사진으로 넣었을 때와 ② 정답 글자를 그대로 넣었을 때를 나란히 채점합니다. "
+                        "차이가 *글자 읽기 때문에 잃는 점수*이고, 작은 글씨 지적은 글자 크기를 알아야 해서 ①에서만 나올 수 있습니다.")
+            if stem == "photo_synth":
+                st.warning("합성 사진은 문구를 그려 휴대폰 사진처럼 비튼 것이라 실제 사진보다 깨끗합니다. "
+                           "흐름 확인용이며, 실제 성능은 ‘사진 세트 (직접 촬영)’ 점수로 말해 주세요.")
+            oc = st.columns(3)
+            oc[0].metric("글자 정확도 (평균)", f"{p(o['mean'])}%")
+            oc[1].metric("가장 낮은 사진", f"{p(min(c['acc'] for c in o['cases']))}%")
+            oc[2].metric("글자 읽기 실패", f"{o['failed']}건")
+            with st.expander("사진별 글자 정확도"):
+                st.dataframe([{"사진": c["id"], "출처": c["source"], "글자 정확도(%)": p(c["acc"]), "실패": c["error"] or ""}
+                              for c in o["cases"]], hide_index=True, width="stretch")
 
         metrics = [("위반 문구 탐지율", "case_recall"), ("준수 문구 오탐률 ↓", "case_false_positive_rate"),
                    ("지적 정밀도", "finding_precision"), ("지적 재현율", "finding_recall")]

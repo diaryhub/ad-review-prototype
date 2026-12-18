@@ -113,15 +113,29 @@ def read_blocks(image: bytes, mime: str, settings: Settings) -> tuple[list[dict]
                             "샘플 배너로 시험해 보세요.")
 
 
+def _char_weight(text: str) -> float:
+    """글자 수 (한글 1자 = 1, 숫자·영문·기호 = 0.55, 띄어쓰기 = 0)."""
+    return sum(1.0 if "가" <= ch <= "힣" else 0.0 if ch.isspace() else 0.55 for ch in text)
+
+
+def glyph_size(b: dict) -> float:
+    """글자 한 자의 크기 추정: √(상자 넓이 / 글자 수).
+
+    상자 높이만 쓰면 AI가 작은 글씨 상자를 실제보다 넉넉하게 그려 작은 글씨가 커 보인다
+    (합성 사진에서 각주 실제 0.18 → 높이로 0.30). 넓이를 글자 수로 나누면 오차가 절반쯤으로 줄고
+    여러 줄로 묶인 블록에도 덜 흔들린다 (scripts/make_synth_photos.py 세트로 확인).
+    """
+    box = b.get("box_2d") or [0, 0, 0, 0]
+    h, w = max(1, box[2] - box[0]), max(1, box[3] - box[1])
+    return (h * w / max(_char_weight(str(b.get("text", ""))), 1.0)) ** 0.5
+
+
 def assign_sizes(blocks: list[dict]) -> list[dict]:
-    """블록 높이를 가장 큰 글자와 비교해 large / medium / small로 나눈다."""
-    def height(b):
-        box = b.get("box_2d") or [0, 0, 0, 0]
-        return max(1, box[2] - box[0])
-    hmax = max((height(b) for b in blocks), default=1)
+    """글자 크기를 가장 큰 글자와 비교해 large / medium / small로 나눈다."""
+    smax = max((glyph_size(b) for b in blocks), default=1)
     out = []
     for b in blocks:
-        r = height(b) / hmax
+        r = glyph_size(b) / smax
         out.append({"text": str(b["text"]).strip(), "box_2d": b.get("box_2d"),
                     "size": "large" if r >= 0.5 else "small" if r <= 0.25 else "medium"})
     return out

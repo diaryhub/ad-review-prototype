@@ -226,3 +226,33 @@ def test_empty_llm_span_does_not_hide_layout_finding():
     layout = [Finding("* 우대조건 충족 시", "작은 글씨", "중간", "", [], "", category="작은글씨·숨은조건",
                       start=8, end=18)]
     assert [f.category for f in merge(llm, [], layout, text)] == ["필수표시누락", "작은글씨·숨은조건"]
+
+
+# ---------- 사진 평가 ----------
+def test_photo_eval_matches_phrase_despite_spacing_and_misread():
+    from review.photo_eval import char_accuracy, locate_fuzzy, relocate
+    gold = "스마트 자유적금\n원금 걱정 없는 최고 연 5% 적금!"
+    for read in ("원금 걱정 없는", "원금걱정없는", "원금 걱정 업는"):
+        s, e = locate_fuzzy(gold, read)
+        assert gold[s:e] == "원금 걱정 없는"
+    assert locate_fuzzy(gold, "전혀 다른 문장입니다") is None
+    assert char_accuracy(gold, gold.replace(" ", "")) == 1.0  # 띄어쓰기는 무시
+    assert 0.9 < char_accuracy(gold, gold.replace("없", "업")) < 1.0
+    moved = relocate([{"span": "최고 연5%", "category": "금리조건미표기"}], gold)[0]
+    assert gold[moved.start:moved.end] == "최고 연 5%"
+
+
+def test_small_print_measured_by_area_per_char():
+    """AI가 작은 글씨 상자를 넉넉하게 그려도(높이 0.30) 글자당 넓이로 보면 작은 글씨로 잡힌다."""
+    blocks = [{"text": "최고 연 5.0%", "box_2d": [469, 263, 536, 747]},
+              {"text": "목돈 만들기 딱 좋은 적금", "box_2d": [554, 353, 582, 658]},
+              {"text": "*우대조건 충족 시 적용, 기본 연 2.0% (세전)", "box_2d": [581, 359, 601, 655]}]
+    sizes = [b["size"] for b in assign_sizes(blocks)]
+    assert sizes == ["large", "medium", "small"]
+    assert rules.detect_layout(assign_sizes(blocks))[0].category == "작은글씨·숨은조건"
+
+
+def test_synthetic_photo_labels_load():
+    from review.photo_eval import load_photo_cases
+    cases = load_photo_cases(pathlib.Path(__file__).parent.parent / "data" / "eval" / "photo_synth")
+    assert len(cases) == 12 and all(c["source"] == "합성" for c in cases)
