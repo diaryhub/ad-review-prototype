@@ -1,0 +1,2264 @@
+{
+  "run_at": "2026-12-22 14:48",
+  "model": "gemini-flash-latest",
+  "embedding": "gemini-embedding-001",
+  "prompt_version": "v6",
+  "dataset": "data/eval/holdout2.jsonl",
+  "n_cases": 30,
+  "n_violation": 18,
+  "n_compliant": 12,
+  "llm_errors": 0,
+  "seconds": 38.6,
+  "engines": {
+    "rules": {
+      "summary": {
+        "cases": 30,
+        "case_recall": 0.278,
+        "case_false_positive_rate": 0.0,
+        "case_accuracy": 0.567,
+        "finding_precision": 1.0,
+        "finding_recall": 0.238,
+        "finding_f1": 0.384,
+        "finding_recall_loose": 0.238,
+        "by_category": {
+          "원금보장오인": {
+            "expected": 3,
+            "found": 1,
+            "predicted": 1,
+            "correct": 1,
+            "recall": 0.333,
+            "precision": 1.0
+          },
+          "수익보장·단정": {
+            "expected": 3,
+            "found": 1,
+            "predicted": 1,
+            "correct": 1,
+            "recall": 0.333,
+            "precision": 1.0
+          },
+          "금리조건미표기": {
+            "expected": 5,
+            "found": 2,
+            "predicted": 2,
+            "correct": 2,
+            "recall": 0.4,
+            "precision": 1.0
+          },
+          "최상급·비교": {
+            "expected": 3,
+            "found": 0,
+            "predicted": 0,
+            "correct": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "압박·유도": {
+            "expected": 5,
+            "found": 1,
+            "predicted": 1,
+            "correct": 1,
+            "recall": 0.2,
+            "precision": 1.0
+          },
+          "혜택조건미표기": {
+            "expected": 2,
+            "found": 0,
+            "predicted": 0,
+            "correct": 0,
+            "recall": 0.0,
+            "precision": null
+          }
+        },
+        "by_level": {
+          "변형": {
+            "cases": 13,
+            "case_accuracy": 0.077
+          },
+          "기본": {
+            "cases": 13,
+            "case_accuracy": 0.923
+          },
+          "함정": {
+            "cases": 4,
+            "case_accuracy": 1.0
+          }
+        }
+      },
+      "scores": [
+        {
+          "id": "N01",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 2,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "원금보장오인",
+              "span": "원금 걱정은 접어두세요"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "원금보장오인",
+              "found": false
+            },
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N02",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "원금보장오인",
+              "span": "원금은 언제나 100% 지켜드립니다"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "원금보장오인",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N03",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "수익보장·단정",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N04",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "수익보장·단정",
+              "span": "어떤 경우에도 손실 없는"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "수익보장·단정",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N05",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "금리조건미표기",
+              "span": "연 3.2%"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N06",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "금리조건미표기",
+              "span": "최대 연 5.0%"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N07",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "최상급·비교",
+              "span": "은행권 최고 수준 금리"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "최상급·비교",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N08",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "최상급·비교",
+              "span": "고객 만족도 1위"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "최상급·비교",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N09",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 2,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "압박·유도",
+              "span": "오늘 자정까지만 이 금리"
+            },
+            {
+              "category": "압박·유도",
+              "span": "서둘러 가입하세요"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "압박·유도",
+              "found": false
+            },
+            {
+              "category": "압박·유도",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N10",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "압박·유도",
+              "span": "남들은 벌써 이자 받고 있어요"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "압박·유도",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N11",
+          "label": "위반",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "혜택조건미표기",
+              "span": "커피 쿠폰 증정"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "혜택조건미표기",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N12",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "혜택조건미표기",
+              "span": "여행 경비 지원 이벤트"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "혜택조건미표기",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N13",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "원금보장오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "원금보장오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N14",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "수익보장·단정",
+              "span": "확실한 수익을 약속드립니다"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "수익보장·단정",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N15",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "금리조건미표기",
+              "span": "1년에 이자 10만 원 가까이"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N16",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 2,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "압박·유도",
+              "span": "지금 신청하세요"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "압박·유도",
+              "found": true
+            },
+            {
+              "category": "압박·유도",
+              "found": false
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "압박·유도",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N17",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "최상급·비교",
+              "span": "금리 경쟁력 압도적 1위"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "최상급·비교",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "N18",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N19",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N20",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N21",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N22",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N23",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N24",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N25",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N26",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N27",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N28",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N29",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N30",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        }
+      ]
+    },
+    "llm": {
+      "summary": {
+        "cases": 30,
+        "case_recall": 1.0,
+        "case_false_positive_rate": 0.0,
+        "case_accuracy": 1.0,
+        "finding_precision": 0.909,
+        "finding_recall": 1.0,
+        "finding_f1": 0.952,
+        "finding_recall_loose": 1.0,
+        "by_category": {
+          "원금보장오인": {
+            "expected": 3,
+            "found": 3,
+            "predicted": 3,
+            "correct": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "수익보장·단정": {
+            "expected": 3,
+            "found": 3,
+            "predicted": 3,
+            "correct": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "금리조건미표기": {
+            "expected": 5,
+            "found": 5,
+            "predicted": 5,
+            "correct": 5,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "최상급·비교": {
+            "expected": 3,
+            "found": 3,
+            "predicted": 4,
+            "correct": 3,
+            "recall": 1.0,
+            "precision": 0.75
+          },
+          "압박·유도": {
+            "expected": 5,
+            "found": 5,
+            "predicted": 4,
+            "correct": 4,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "혜택조건미표기": {
+            "expected": 2,
+            "found": 2,
+            "predicted": 2,
+            "correct": 2,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "설명서불일치": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 1,
+            "correct": 0,
+            "recall": null,
+            "precision": 0.0
+          }
+        },
+        "by_level": {
+          "변형": {
+            "cases": 13,
+            "case_accuracy": 1.0
+          },
+          "기본": {
+            "cases": 13,
+            "case_accuracy": 1.0
+          },
+          "함정": {
+            "cases": 4,
+            "case_accuracy": 1.0
+          }
+        }
+      },
+      "scores": [
+        {
+          "id": "N01",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 3,
+          "pred_correct": 2,
+          "n_exp": 2,
+          "exp_found": 2,
+          "exp_found_loose": 2,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "설명서불일치",
+              "span": "새봄 적금",
+              "type": "상품명 불일치",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "원금보장오인",
+              "found": true
+            },
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "원금보장오인",
+              "correct": true
+            },
+            {
+              "category": "설명서불일치",
+              "correct": false
+            },
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N02",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "원금보장오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "원금보장오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N03",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "수익보장·단정",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N04",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "수익보장·단정",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N05",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N06",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N07",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "최상급·비교",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "최상급·비교",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N08",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "최상급·비교",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "최상급·비교",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N09",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 2,
+          "n_exp": 2,
+          "exp_found": 2,
+          "exp_found_loose": 2,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "압박·유도",
+              "found": true
+            },
+            {
+              "category": "압박·유도",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "압박·유도",
+              "correct": true
+            },
+            {
+              "category": "압박·유도",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N10",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "압박·유도",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "압박·유도",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N11",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "혜택조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "혜택조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N12",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "혜택조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "혜택조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N13",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "원금보장오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "원금보장오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N14",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "수익보장·단정",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N15",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N16",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 2,
+          "exp_found": 2,
+          "exp_found_loose": 2,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "압박·유도",
+              "found": true
+            },
+            {
+              "category": "압박·유도",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "압박·유도",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N17",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "최상급·비교",
+              "span": "다른 적금은 잊으세요",
+              "type": "근거 없는 비교 표현",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "최상급·비교",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "최상급·비교",
+              "correct": false
+            },
+            {
+              "category": "최상급·비교",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N18",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N19",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N20",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N21",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N22",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N23",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N24",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N25",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N26",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N27",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N28",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N29",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N30",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "cases": 30,
+        "case_recall": 1.0,
+        "case_false_positive_rate": 0.0,
+        "case_accuracy": 1.0,
+        "finding_precision": 0.909,
+        "finding_recall": 1.0,
+        "finding_f1": 0.952,
+        "finding_recall_loose": 1.0,
+        "by_category": {
+          "원금보장오인": {
+            "expected": 3,
+            "found": 3,
+            "predicted": 3,
+            "correct": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "수익보장·단정": {
+            "expected": 3,
+            "found": 3,
+            "predicted": 3,
+            "correct": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "금리조건미표기": {
+            "expected": 5,
+            "found": 5,
+            "predicted": 5,
+            "correct": 5,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "최상급·비교": {
+            "expected": 3,
+            "found": 3,
+            "predicted": 4,
+            "correct": 3,
+            "recall": 1.0,
+            "precision": 0.75
+          },
+          "압박·유도": {
+            "expected": 5,
+            "found": 5,
+            "predicted": 4,
+            "correct": 4,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "혜택조건미표기": {
+            "expected": 2,
+            "found": 2,
+            "predicted": 2,
+            "correct": 2,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "설명서불일치": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 1,
+            "correct": 0,
+            "recall": null,
+            "precision": 0.0
+          }
+        },
+        "by_level": {
+          "변형": {
+            "cases": 13,
+            "case_accuracy": 1.0
+          },
+          "기본": {
+            "cases": 13,
+            "case_accuracy": 1.0
+          },
+          "함정": {
+            "cases": 4,
+            "case_accuracy": 1.0
+          }
+        }
+      },
+      "scores": [
+        {
+          "id": "N01",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 3,
+          "pred_correct": 2,
+          "n_exp": 2,
+          "exp_found": 2,
+          "exp_found_loose": 2,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "설명서불일치",
+              "span": "새봄 적금",
+              "type": "상품명 불일치",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "원금보장오인",
+              "found": true
+            },
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "원금보장오인",
+              "correct": true
+            },
+            {
+              "category": "설명서불일치",
+              "correct": false
+            },
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N02",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "원금보장오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "원금보장오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N03",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "수익보장·단정",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N04",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "수익보장·단정",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N05",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N06",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N07",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "최상급·비교",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "최상급·비교",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N08",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "최상급·비교",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "최상급·비교",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N09",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 2,
+          "n_exp": 2,
+          "exp_found": 2,
+          "exp_found_loose": 2,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "압박·유도",
+              "found": true
+            },
+            {
+              "category": "압박·유도",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "압박·유도",
+              "correct": true
+            },
+            {
+              "category": "압박·유도",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N10",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "압박·유도",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "압박·유도",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N11",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "혜택조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "혜택조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N12",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "혜택조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "혜택조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N13",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "원금보장오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "원금보장오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N14",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "수익보장·단정",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "수익보장·단정",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N15",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N16",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 2,
+          "exp_found": 2,
+          "exp_found_loose": 2,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "압박·유도",
+              "found": true
+            },
+            {
+              "category": "압박·유도",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "압박·유도",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N17",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "최상급·비교",
+              "span": "다른 적금은 잊으세요",
+              "type": "근거 없는 비교 표현",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "최상급·비교",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "최상급·비교",
+              "correct": false
+            },
+            {
+              "category": "최상급·비교",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N18",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "금리조건미표기",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "금리조건미표기",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "N19",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N20",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N21",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N22",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N23",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N24",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N25",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N26",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N27",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N28",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N29",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "N30",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        }
+      ]
+    }
+  }
+}

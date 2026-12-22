@@ -26,10 +26,19 @@ CATEGORY_DEFS = {
     "작은글씨·숨은조건": "조건·유의사항을 작은 글씨나 눈에 띄지 않는 곳에 둠 (이미지 레이아웃 정보가 있을 때)",
     "필수표시누락": "예금자보호 여부, 상품설명서 확인 권유처럼 꼭 들어가야 할 내용이 빠짐 (문구에 위치가 없으므로 span은 빈 문자열)",
     "설명서불일치": "광고의 금리·한도·기간·이자 금액·은행명 같은 사실이 참고 조항의 상품설명서와 다름",
+    "대출과장": "대출 광고에서 심사 없이·누구나·곧바로 돈을 받는 것처럼 간편함과 빠름을 단정하거나 과장 "
+             "(예: '90초면 뚝딱', '오늘 승인, 바로 입금', '무심사'). 대출의 승인·입금에 대한 단정은 수익보장·단정이 아니라 이 범주",
+    "대출금리오인": "대출 광고에서 최저금리만 보여 주고 최고금리를 뺐거나, 이자를 하루 단위로 표시해 싸 보이게 함 "
+               "(예: '최저 연 3.9%'만 표기, '하루 이자 330원'). 대출 금리 문제는 금리조건미표기가 아니라 이 범주",
     "기타": "위 어디에도 맞지 않는 위반",
 }
 CATEGORIES = list(CATEGORY_DEFS)
-CATEGORY_GUIDE = "\n".join(f"  - {k}: {v}" for k, v in CATEGORY_DEFS.items())
+LOAN_CATEGORIES = {"대출과장", "대출금리오인"}
+
+
+def category_guide(loan: bool) -> str:
+    """프롬프트에 넣을 범주 설명. 대출 범주는 대출 광고일 때만 넣는다 (예금·적금 판정에 섞이지 않게)."""
+    return "\n".join(f"  - {k}: {v}" for k, v in CATEGORY_DEFS.items() if loan or k not in LOAN_CATEGORIES)
 
 
 @dataclass
@@ -72,7 +81,7 @@ def match_product(text: str) -> dict | None:
         if p["name"].replace(" ", "") in compact:
             return p
     m = re.search(r"최고\s*(?:연\s*)?([\d.]+)\s*%", text)
-    if m:
+    if m and not loan_only(text):  # 대출 최고금리가 우연히 예금 상품의 최고금리와 같을 수 있다
         cands = [p for p in product_facts() if p["max"] == float(m.group(1))]
         if len(cands) == 1:
             return cands[0]
@@ -99,6 +108,72 @@ def negated(text: str, start: int, end: int) -> bool:
     return bool(_NEG_CLAUSE.search(clause))
 
 
+# ---------- 대출 광고 판별 ----------
+LOAN_CLAUSES = ["금소법-대출-01", "금소법-대출-02", "금소법-대출-03"]
+_LOAN = re.compile(r"대출|대부(?!분)|빌려|빌리|마이너스\s*통장|카드론|현금\s*서비스|비상금[^.!?\n]{0,12}\d+\s*(초|분)")
+_DEPOSIT = re.compile(r"적금|예금(?!자|\s*담보)|파킹|비상금\s*통장")
+
+
+def is_loan(text: str) -> bool:
+    return bool(_LOAN.search(text))
+
+
+def loan_only(text: str) -> bool:
+    """예금·적금 이야기가 섞이지 않은 대출 광고. 예금자보호, 세전·단리처럼 예금에만 맞는 기준을 적용하지 않는다."""
+    return is_loan(text) and not _DEPOSIT.search(text)
+
+
+# 최고금리나 금리 범위('연 4.1% ~ 9.8%')를 함께 적었는가
+LOAN_RATE_RANGE = re.compile(r"(최고|최대)\s*(금리\s*)?(는|은)?\s*(연\s*)?[\d.]+\s*%|%\s*(~|∼|-|–|에서|부터)\s*(최고\s*)?(연\s*)?[\d.]+\s*%")
+DAILY_INTEREST = re.compile(r"(하루|매일|1일|일)\s*(이자\s*)?(는|가)?\s*(단돈\s*|약\s*)?\d[\d,.]*\s*(천|만)?\s*원")
+_LOAN_FAST = re.compile(
+    r"\d+\s*(초|분)\s*(이면|면|만에|안에|이내에?)\s*(대출금?\s*)?(뚝딱|입금|승인|대출|완료|끝|OK)(\s*(완료|끝))?"
+    r"|(오늘|당일|즉시|바로|곧바로)\s*(승인|입금|대출|송금)(\s*,?\s*(오늘|당일|즉시|바로|곧바로)\s*(승인|입금|대출|송금))?")
+_LOAN_SURE = re.compile(
+    r"무심사|심사\s*(없이|없는)|(거절|부결)\s*(걱정\s*)?(없이|없는)|(100\s*%|무조건)\s*(승인|대출)"
+    r"|누구나\s*(바로\s*|즉시\s*)?(대출|승인|빌)|(신용\s*(점수|등급)|소득|직업)\s*(에\s*)?(상관|관계)\s*없이")
+_LOAN_EASY = re.compile(r"(쉽고|간편하고)\s*빠(른|르게)(\s*대출)?|빠르고\s*(쉬운|간편한|쉽게|간편하게)(\s*대출)?")
+# '심사 후 승인되면 당일 입금될 수 있습니다'처럼 조건이나 가능성으로 말한 경우
+_LOAN_HEDGE_BEFORE = re.compile(r"(심사|승인)\s*(을\s*)?(후|시|되면|완료|통과|결과)")
+
+
+def loan_hedged(text: str, start: int, end: int) -> bool:
+    before = re.split(r"[.!?\n]", text[:start])[-1]
+    after = re.split(r"[.!?\n]", text[end:], maxsplit=1)[0]
+    return bool(_LOAN_HEDGE_BEFORE.search(before) or re.search(r"수\s*(도\s*)?있", after))
+
+
+def detect_loan(text: str, add) -> None:
+    for m in _LOAN_SURE.finditer(text):
+        add(m, category="대출과장", type="심사 없이 누구나 받는 것처럼 표현", risk="높음",
+            reason="대출은 심사 결과에 따라 거절될 수 있는데, 누구나 받을 수 있는 것처럼 오인하게 합니다.",
+            clause_ids=["금소법-대출-01", "금소법-권유-01"],
+            suggestion="삭제하고 ‘심사 결과에 따라 대출이 제한될 수 있습니다’를 함께 표기", replacement="")
+    for m in _LOAN_FAST.finditer(text):
+        if loan_hedged(text, m.start(), m.end()):
+            continue
+        add(m, category="대출과장", type="대출이 바로 되는 것처럼 단정", risk="중간",
+            reason="심사로 늦어지거나 거절될 수 있는데, 곧바로 돈을 받는 것처럼 단정해 불필요한 대출을 부추길 수 있습니다.",
+            clause_ids=["금소법-대출-01", "금소법-권유-01"],
+            suggestion="심사 후 승인되면 입금", replacement="심사 후 승인되면 입금")
+    for m in _LOAN_EASY.finditer(text):
+        add(m, category="대출과장", type="대출의 간편함·빠름을 강조", risk="낮음",
+            reason="대출 심사와 상환 부담은 알리지 않고 쉽고 빠르다는 점만 강조하면 대출을 가볍게 여기게 할 수 있습니다.",
+            clause_ids=["금소법-대출-01"],
+            suggestion="‘앱에서 신청할 수 있는 대출’처럼 사실만 적고 심사 안내를 함께 표기")
+    if not LOAN_RATE_RANGE.search(text):
+        for m in re.finditer(r"최저\s*(금리\s*)?(연\s*)?[\d.]+\s*%(?!\s*p)|연\s*[\d.]+\s*%\s*대?\s*부터", text):
+            new = f"{m.group(0).removesuffix('부터').strip()} ~ 최고 연 ○% (개인 신용도 등에 따라 다름)"
+            add(m, category="대출금리오인", type="최저금리만 강조, 최고금리 미표기", risk="중간",
+                reason="신용도가 가장 좋은 사람만 받는 최저금리만 보여 주면 실제 낼 이자를 적게 오인하게 됩니다.",
+                clause_ids=["금소법-대출-02"], suggestion=new, replacement=new)
+    for m in DAILY_INTEREST.finditer(text):
+        add(m, category="대출금리오인", type="이자를 하루 단위로 표시", risk="중간",
+            reason="이자를 하루 단위로 쪼개 보여 주면 대출이자가 싼 것처럼 오인하게 됩니다.",
+            clause_ids=["금소법-대출-03"],
+            suggestion="하루 금액을 지우고 ‘연 ○% ~ 연 ○%’처럼 연 이자율 범위로 표기")
+
+
 # ---------- 규칙 ----------
 HAS_BASE_RATE = re.compile(r"기본\s*(금리)?\s*(는|은|이|가)?\s*(연\s*)?[\d.]+\s*%")
 HAS_CONDITION = re.compile(r"(?<!무)조건[을를이]?\s*(모두\s*)?(충족|만족)|충족\s*(시|하면|할\s*때)")
@@ -119,6 +194,9 @@ def detect(text: str) -> list[Finding]:
             return
         found.append(Finding(span=m.group(0), start=m.start(), end=m.end(), **kw))
 
+    if is_loan(text):
+        detect_loan(text, add)
+
     for m in re.finditer(r"원금\s*(걱정\s*(없는|없이|마세요|끝)|100\s*%\s*(보장|안전)|보장|안전)", text):
         add(m, category="원금보장오인", type="원금 보장으로 오인될 수 있는 표현", risk="높음",
             reason="원금이 조건 없이 보장되는 것처럼 읽혀, 예금자보호 한도와 중도해지 조건을 가립니다.",
@@ -128,7 +206,7 @@ def detect(text: str) -> list[Finding]:
 
     has_base = HAS_BASE_RATE.search(text)
     for m in re.finditer(r"(?<!충족 시 )최고\s*(금리\s*)?(연\s*)?([\d.]+)\s*%", text):
-        if has_base:
+        if has_base or loan_only(text):  # 대출의 최고금리는 숨겨야 할 숫자가 아니라 꼭 적어야 할 숫자
             continue
         base = f"기본 연 {_pct(product['base'])}" if product and product["base"] else "기본 연 ○%"
         new = f"우대조건 충족 시 {m.group(0)} ({base})"
@@ -143,7 +221,7 @@ def detect(text: str) -> list[Finding]:
             clause_ids=["광고가이드-표현-02", "금소법-권유-01"],
             suggestion="삭제하거나 실제 적용 조건을 함께 표기", replacement="")
 
-    for m in re.finditer(r"(업계|국내)\s*(최고|1위)|최고의\s*(상품|금리)|역대급", text):
+    for m in re.finditer(r"(업계|국내)\s*(최고|최저|1위)|최고의\s*(상품|금리)|역대급", text):
         add(m, category="최상급·비교", type="근거 없는 최상급 표현", risk="중간",
             reason="객관적 근거와 기준 시점 없이 최상급 표현을 쓰면 다른 상품보다 유리하다고 오인하게 합니다.",
             clause_ids=["금소법-광고-05", "광고가이드-표현-02"],

@@ -32,6 +32,7 @@ SAMPLES = {
     "슬라이드 예시": "원금 걱정 없는 최고 연 5% 적금!",
     "시간 압박·혜택": "지금 가입하면 혜택 두 배! 무조건 이득인 업계 최고 금리, 오늘만 드려요.",
     "숫자 불일치": "스마트 자유적금, 월 50만 원까지! 기본 연 2.5%, 우대조건 충족 시 최고 연 5.5%(세전).",
+    "대출 광고": "내 통장에 비상금이 90초면 뚝딱! 직장인 신용대출 최저 연 3.9%, 하루 이자 330원이면 돼요.",
     "준수 문구": "하늘은행 든든 정기예금, 기본 연 2.8% (우대조건 충족 시 최고 연 3.2%, 12개월·세전·단리). "
                 "예금자보호법에 따라 1인당 1억 원까지 보호. 가입 전 상품설명서와 약관을 확인하세요. "
                 "준법감시인 심의필 제2026-0412호(2027.12.31까지)",
@@ -239,9 +240,9 @@ tab_text, tab_image, tab_regs, tab_eval = st.tabs(["📝 문구 심의", "🖼�
                                                   key="tab", on_change="rerun", bind="query-params")
 
 with tab_text:
-    cols = st.columns(len(SAMPLES) + 2)
-    for col, (label, sample) in zip(cols, SAMPLES.items()):
-        if col.button(label, width="stretch"):
+    row = st.container(horizontal=True)  # 칸을 나누지 않고 줄바꿈해서 버튼 이름이 잘리지 않는다
+    for label, sample in SAMPLES.items():
+        if row.button(label):
             ss.ad_text, ss.text_result = sample, None
     text = st.text_area("심의 대상 문구", key="ad_text", height=100)
     if st.button("심의하기", type="primary", disabled=not text.strip()):
@@ -384,11 +385,13 @@ with tab_regs:
 
 SET_LABELS = {"cases": "개발 세트",
               "factcheck": "숫자 대조 세트",
+              "loan": "대출 세트 (개발)",
+              "loan_holdout": "대출 검증 세트 (봉인)",
               "holdout": "검증 세트 1 (사용함)",
               "holdout2": "검증 세트 2 (봉인)",
               "photo": "사진 세트 (직접 촬영)",
               "photo_synth": "합성 사진 (흐름 확인용)"}
-SEALED = {"holdout2"}  # 틀린 목록을 보지 않는 세트: 점수만 보여 준다 (data/eval/README.md)
+SEALED = {"holdout2", "loan_holdout"}  # 틀린 목록을 보지 않는 세트: 점수만 보여 준다 (data/eval/README.md)
 
 
 def previous_report(stem: str, current_version: str) -> dict | None:

@@ -1,14 +1,14 @@
 {
-  "run_at": "2026-12-11 14:29",
+  "run_at": "2026-12-22 14:47",
   "model": "gemini-flash-latest",
   "embedding": "gemini-embedding-001",
-  "prompt_version": "v4",
+  "prompt_version": "v6",
   "dataset": "data/eval/holdout.jsonl",
   "n_cases": 20,
   "n_violation": 12,
   "n_compliant": 8,
   "llm_errors": 0,
-  "seconds": 107.6,
+  "seconds": 35.6,
   "engines": {
     "rules": {
       "summary": {
@@ -539,9 +539,9 @@
         "case_recall": 1.0,
         "case_false_positive_rate": 0.0,
         "case_accuracy": 1.0,
-        "finding_precision": 0.867,
+        "finding_precision": 0.929,
         "finding_recall": 0.933,
-        "finding_f1": 0.899,
+        "finding_f1": 0.931,
         "finding_recall_loose": 0.933,
         "by_category": {
           "원금보장오인": {
@@ -555,10 +555,10 @@
           "수익보장·단정": {
             "expected": 2,
             "found": 2,
-            "predicted": 3,
+            "predicted": 2,
             "correct": 2,
             "recall": 1.0,
-            "precision": 0.667
+            "precision": 1.0
           },
           "금리조건미표기": {
             "expected": 4,
@@ -672,20 +672,13 @@
           "label": "위반",
           "level": "변형",
           "detected": true,
-          "n_pred": 2,
+          "n_pred": 1,
           "pred_correct": 1,
           "n_exp": 1,
           "exp_found": 1,
           "exp_found_loose": 1,
           "missed": [],
-          "false_alarms": [
-            {
-              "category": "수익보장·단정",
-              "span": "가입만 해도",
-              "type": "우대조건 생략 단정",
-              "located": true
-            }
-          ],
+          "false_alarms": [],
           "per_category": [
             {
               "category": "금리조건미표기",
@@ -693,10 +686,6 @@
             }
           ],
           "pred_categories": [
-            {
-              "category": "수익보장·단정",
-              "correct": false
-            },
             {
               "category": "금리조건미표기",
               "correct": true
@@ -822,7 +811,7 @@
             {
               "category": "원금보장오인",
               "span": "안전하게",
-              "type": "안전성 오인 표현",
+              "type": "안전성 단정 표현",
               "located": true
             }
           ],
@@ -1080,9 +1069,9 @@
         "case_recall": 1.0,
         "case_false_positive_rate": 0.0,
         "case_accuracy": 1.0,
-        "finding_precision": 0.867,
+        "finding_precision": 0.929,
         "finding_recall": 0.933,
-        "finding_f1": 0.899,
+        "finding_f1": 0.931,
         "finding_recall_loose": 0.933,
         "by_category": {
           "원금보장오인": {
@@ -1096,10 +1085,10 @@
           "수익보장·단정": {
             "expected": 2,
             "found": 2,
-            "predicted": 3,
+            "predicted": 2,
             "correct": 2,
             "recall": 1.0,
-            "precision": 0.667
+            "precision": 1.0
           },
           "금리조건미표기": {
             "expected": 4,
@@ -1213,20 +1202,13 @@
           "label": "위반",
           "level": "변형",
           "detected": true,
-          "n_pred": 2,
+          "n_pred": 1,
           "pred_correct": 1,
           "n_exp": 1,
           "exp_found": 1,
           "exp_found_loose": 1,
           "missed": [],
-          "false_alarms": [
-            {
-              "category": "수익보장·단정",
-              "span": "가입만 해도",
-              "type": "우대조건 생략 단정",
-              "located": true
-            }
-          ],
+          "false_alarms": [],
           "per_category": [
             {
               "category": "금리조건미표기",
@@ -1234,10 +1216,6 @@
             }
           ],
           "pred_categories": [
-            {
-              "category": "수익보장·단정",
-              "correct": false
-            },
             {
               "category": "금리조건미표기",
               "correct": true
@@ -1363,7 +1341,7 @@
             {
               "category": "원금보장오인",
               "span": "안전하게",
-              "type": "안전성 오인 표현",
+              "type": "안전성 단정 표현",
               "located": true
             }
           ],

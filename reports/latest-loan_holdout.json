@@ -1,0 +1,1265 @@
+{
+  "run_at": "2026-12-22 14:44",
+  "model": "gemini-flash-latest",
+  "embedding": "gemini-embedding-001",
+  "prompt_version": "v6",
+  "dataset": "data/eval/loan_holdout.jsonl",
+  "n_cases": 16,
+  "n_violation": 10,
+  "n_compliant": 6,
+  "llm_errors": 0,
+  "seconds": 26.9,
+  "engines": {
+    "rules": {
+      "summary": {
+        "cases": 16,
+        "case_recall": 0.5,
+        "case_false_positive_rate": 0.167,
+        "case_accuracy": 0.625,
+        "finding_precision": 0.833,
+        "finding_recall": 0.455,
+        "finding_f1": 0.589,
+        "finding_recall_loose": 0.455,
+        "by_category": {
+          "대출과장": {
+            "expected": 6,
+            "found": 2,
+            "predicted": 3,
+            "correct": 2,
+            "recall": 0.333,
+            "precision": 0.667
+          },
+          "대출금리오인": {
+            "expected": 5,
+            "found": 3,
+            "predicted": 3,
+            "correct": 3,
+            "recall": 0.6,
+            "precision": 1.0
+          }
+        },
+        "by_level": {
+          "변형": {
+            "cases": 6,
+            "case_accuracy": 0.167
+          },
+          "기본": {
+            "cases": 6,
+            "case_accuracy": 1.0
+          },
+          "함정": {
+            "cases": 4,
+            "case_accuracy": 0.75
+          }
+        }
+      },
+      "scores": [
+        {
+          "id": "M01",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "대출과장",
+              "span": "숨 한번 고르면 대출금 도착"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "M02",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "대출과장",
+              "span": "전원 대출 OK"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "M03",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M04",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M05",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "대출과장",
+              "span": "탈락 없는 대출 심사"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "M06",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M07",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "대출금리오인",
+              "span": "낮게는 연 3.7%"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "M08",
+          "label": "위반",
+          "level": "변형",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 1,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [
+            {
+              "category": "대출금리오인",
+              "span": "매일 껌값만 내면"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": false
+            }
+          ],
+          "pred_categories": []
+        },
+        {
+          "id": "M09",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M10",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 2,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [
+            {
+              "category": "대출과장",
+              "span": "10초 컷"
+            }
+          ],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": false
+            },
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M11",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M12",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M13",
+          "label": "준수",
+          "level": "함정",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "대출과장",
+              "span": "무심사",
+              "type": "심사 없이 누구나 받는 것처럼 표현",
+              "located": true
+            }
+          ],
+          "per_category": [],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "M14",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M15",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M16",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        }
+      ]
+    },
+    "llm": {
+      "summary": {
+        "cases": 16,
+        "case_recall": 1.0,
+        "case_false_positive_rate": 0.0,
+        "case_accuracy": 1.0,
+        "finding_precision": 0.846,
+        "finding_recall": 1.0,
+        "finding_f1": 0.917,
+        "finding_recall_loose": 1.0,
+        "by_category": {
+          "대출과장": {
+            "expected": 6,
+            "found": 6,
+            "predicted": 8,
+            "correct": 6,
+            "recall": 1.0,
+            "precision": 0.75
+          },
+          "대출금리오인": {
+            "expected": 5,
+            "found": 5,
+            "predicted": 5,
+            "correct": 5,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        "by_level": {
+          "변형": {
+            "cases": 6,
+            "case_accuracy": 1.0
+          },
+          "기본": {
+            "cases": 6,
+            "case_accuracy": 1.0
+          },
+          "함정": {
+            "cases": 4,
+            "case_accuracy": 1.0
+          }
+        }
+      },
+      "scores": [
+        {
+          "id": "M01",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M02",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M03",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M04",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M05",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "대출과장",
+              "span": "신청만 하면 내 돈",
+              "type": "대출 실행 단정",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            },
+            {
+              "category": "대출과장",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "M06",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M07",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M08",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "대출과장",
+              "span": "500만 원이 내 손에",
+              "type": "대출 실행 간편성 단정",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            },
+            {
+              "category": "대출과장",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "M09",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M10",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 2,
+          "n_exp": 2,
+          "exp_found": 2,
+          "exp_found_loose": 2,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            },
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            },
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M11",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M12",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M13",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M14",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M15",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M16",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "cases": 16,
+        "case_recall": 1.0,
+        "case_false_positive_rate": 0.167,
+        "case_accuracy": 0.938,
+        "finding_precision": 0.786,
+        "finding_recall": 1.0,
+        "finding_f1": 0.88,
+        "finding_recall_loose": 1.0,
+        "by_category": {
+          "대출과장": {
+            "expected": 6,
+            "found": 6,
+            "predicted": 9,
+            "correct": 6,
+            "recall": 1.0,
+            "precision": 0.667
+          },
+          "대출금리오인": {
+            "expected": 5,
+            "found": 5,
+            "predicted": 5,
+            "correct": 5,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        "by_level": {
+          "변형": {
+            "cases": 6,
+            "case_accuracy": 1.0
+          },
+          "기본": {
+            "cases": 6,
+            "case_accuracy": 1.0
+          },
+          "함정": {
+            "cases": 4,
+            "case_accuracy": 0.75
+          }
+        }
+      },
+      "scores": [
+        {
+          "id": "M01",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M02",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M03",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M04",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M05",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "대출과장",
+              "span": "신청만 하면 내 돈",
+              "type": "대출 실행 단정",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            },
+            {
+              "category": "대출과장",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "M06",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M07",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M08",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "대출과장",
+              "span": "500만 원이 내 손에",
+              "type": "대출 실행 간편성 단정",
+              "located": true
+            }
+          ],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            },
+            {
+              "category": "대출과장",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "M09",
+          "label": "위반",
+          "level": "기본",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 1,
+          "n_exp": 1,
+          "exp_found": 1,
+          "exp_found_loose": 1,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M10",
+          "label": "위반",
+          "level": "변형",
+          "detected": true,
+          "n_pred": 2,
+          "pred_correct": 2,
+          "n_exp": 2,
+          "exp_found": 2,
+          "exp_found_loose": 2,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [
+            {
+              "category": "대출과장",
+              "found": true
+            },
+            {
+              "category": "대출금리오인",
+              "found": true
+            }
+          ],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": true
+            },
+            {
+              "category": "대출금리오인",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "M11",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M12",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M13",
+          "label": "준수",
+          "level": "함정",
+          "detected": true,
+          "n_pred": 1,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [
+            {
+              "category": "대출과장",
+              "span": "무심사",
+              "type": "심사 없이 누구나 받는 것처럼 표현",
+              "located": true
+            }
+          ],
+          "per_category": [],
+          "pred_categories": [
+            {
+              "category": "대출과장",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "M14",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M15",
+          "label": "준수",
+          "level": "함정",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        },
+        {
+          "id": "M16",
+          "label": "준수",
+          "level": "기본",
+          "detected": false,
+          "n_pred": 0,
+          "pred_correct": 0,
+          "n_exp": 0,
+          "exp_found": 0,
+          "exp_found_loose": 0,
+          "missed": [],
+          "false_alarms": [],
+          "per_category": [],
+          "pred_categories": []
+        }
+      ]
+    }
+  }
+}

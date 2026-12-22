@@ -1,14 +1,14 @@
 {
-  "run_at": "2026-12-11 14:15",
+  "run_at": "2026-12-22 14:46",
   "model": "gemini-flash-latest",
   "embedding": "gemini-embedding-001",
-  "prompt_version": "v4",
+  "prompt_version": "v6",
   "dataset": "data/eval/factcheck.jsonl",
   "n_cases": 32,
   "n_violation": 18,
   "n_compliant": 14,
   "llm_errors": 0,
-  "seconds": 124.9,
+  "seconds": 55.9,
   "engines": {
     "rules": {
       "summary": {
@@ -1363,7 +1363,7 @@
             {
               "category": "기타",
               "span": "기본 연 2.0%, 우대조건 충족 시 최고 연 5.0%",
-              "type": "금리 기준 미표기",
+              "type": "금리 산출 기준 미표기",
               "located": true
             }
           ],
@@ -2073,7 +2073,7 @@
             {
               "category": "기타",
               "span": "기본 연 2.0%, 우대조건 충족 시 최고 연 5.0%",
-              "type": "금리 기준 미표기",
+              "type": "금리 산출 기준 미표기",
               "located": true
             },
             {

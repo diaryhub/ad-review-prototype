@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 
 from review.factcheck import RATE_RE
+from review.rules import loan_only
 
 ITEMS = [
     {
@@ -29,6 +30,7 @@ ITEMS = [
         "key": "protection",
         "label": "예금자보호 여부",
         "clause_ids": ["금소법-광고-02", "금소법-광고-04"],
+        "deposit_only": True,
         "pattern": r"예금자\s*보호",
         "fix": "'이 예금은 예금자보호법에 따라 1인당 1억 원까지 보호됩니다.'를 넣어 주세요.",
     },
@@ -44,6 +46,7 @@ ITEMS = [
         "label": "금리 기준 (세전·세후, 단리·복리)",
         "clause_ids": ["금소법-광고-02", "광고가이드-금리-03"],
         "needs_rate": True,
+        "deposit_only": True,
         "parts": {"세전·세후": r"세전|세후", "단리·복리": r"단리|복리"},
         "fix": "금리 옆에 '(세전, 단리)'처럼 기준을 적어 주세요.",
     },
@@ -52,10 +55,13 @@ ITEMS = [
 
 def check(text: str) -> dict:
     has_rate = bool(RATE_RE.search(text))
+    loan = loan_only(text)
     rows = []
     for it in ITEMS:
         row = {"key": it["key"], "label": it["label"], "clause_ids": it["clause_ids"], "fix": ""}
-        if it.get("needs_rate") and not has_rate:
+        if it.get("deposit_only") and loan:
+            row.update(status="해당 없음", detail="대출 광고에는 적용하지 않음")
+        elif it.get("needs_rate") and not has_rate:
             row.update(status="해당 없음", detail="금리를 광고하지 않음")
         elif "parts" in it:
             missing = [name for name, pat in it["parts"].items() if not re.search(pat, text)]

@@ -1,6 +1,6 @@
 # 판정 엔진 평가 보고서
 
-- 실행: 2026-12-11 14:15 · 모델: gemini-flash-latest · 임베딩: gemini-embedding-001
+- 실행: 2026-12-22 14:46 · 모델: gemini-flash-latest · 임베딩: gemini-embedding-001
 - 평가 세트: data/eval/factcheck.jsonl (32건: 위반 18, 준수 14)
 - LLM 호출 실패: 0건
 - 평가 세트는 초안입니다. 실제 상품설명서 문구를 고친 샘플로 늘려야 수치가 의미를 가집니다.

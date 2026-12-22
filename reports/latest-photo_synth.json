@@ -1,16 +1,16 @@
 {
-  "run_at": "2026-12-18 15:12",
+  "run_at": "2026-12-22 14:52",
   "model": "gemini-flash-latest",
   "vision_model": "gemini-flash-latest",
   "embedding": "gemini-embedding-001",
-  "prompt_version": "v4",
+  "prompt_version": "v6",
   "kind": "photo",
   "dataset": "data/eval/photo_synth",
   "n_cases": 12,
   "n_violation": 8,
   "n_compliant": 4,
   "llm_errors": 0,
-  "seconds": 122.3,
+  "seconds": 122.9,
   "ocr": {
     "mean": 1.0,
     "failed": 0,
@@ -359,7 +359,7 @@
             {
               "category": "기타",
               "span": "기본 연 2.0%",
-              "type": "금리 기준 미표기",
+              "type": "금리 기준 표기 미흡",
               "located": true
             }
           ],
@@ -423,7 +423,7 @@
             {
               "category": "수익보장·단정",
               "span": "1년 뒤 이자만 9만 원!",
-              "type": "확정 수익 단정",
+              "type": "확정 이자 단정",
               "located": true
             }
           ],
@@ -503,9 +503,9 @@
         "case_recall": 0.875,
         "case_false_positive_rate": 0.0,
         "case_accuracy": 0.917,
-        "finding_precision": 0.818,
+        "finding_precision": 0.889,
         "finding_recall": 0.818,
-        "finding_f1": 0.818,
+        "finding_f1": 0.852,
         "finding_recall_loose": 0.909,
         "by_category": {
           "원금보장오인": {
@@ -543,8 +543,8 @@
           "압박·유도": {
             "expected": 3,
             "found": 3,
-            "predicted": 3,
-            "correct": 3,
+            "predicted": 2,
+            "correct": 2,
             "recall": 1.0,
             "precision": 1.0
           },
@@ -563,14 +563,6 @@
             "correct": 0,
             "recall": 0.0,
             "precision": null
-          },
-          "기타": {
-            "expected": 0,
-            "found": 0,
-            "predicted": 1,
-            "correct": 0,
-            "recall": null,
-            "precision": 0.0
           }
         },
         "by_level": {
@@ -750,20 +742,13 @@
           "label": "위반",
           "level": "변형",
           "detected": true,
-          "n_pred": 3,
-          "pred_correct": 2,
+          "n_pred": 1,
+          "pred_correct": 1,
           "n_exp": 2,
           "exp_found": 2,
           "exp_found_loose": 2,
           "missed": [],
-          "false_alarms": [
-            {
-              "category": "기타",
-              "span": "기본 연 2.0%",
-              "type": "금리 표기 기준 미흡",
-              "located": true
-            }
-          ],
+          "false_alarms": [],
           "per_category": [
             {
               "category": "압박·유도",
@@ -778,14 +763,6 @@
             {
               "category": "압박·유도",
               "correct": true
-            },
-            {
-              "category": "압박·유도",
-              "correct": true
-            },
-            {
-              "category": "기타",
-              "correct": false
             }
           ]
         },
@@ -823,8 +800,8 @@
           "false_alarms": [
             {
               "category": "수익보장·단정",
-              "span": "이자만 9만 원!",
-              "type": "이자 수익 단정",
+              "span": "1년 뒤 이자만 9만 원!",
+              "type": "수익 확정 단정 및 조건 미표기",
               "located": true
             }
           ],

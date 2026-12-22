@@ -256,3 +256,49 @@ def test_synthetic_photo_labels_load():
     from review.photo_eval import load_photo_cases
     cases = load_photo_cases(pathlib.Path(__file__).parent.parent / "data" / "eval" / "photo_synth")
     assert len(cases) == 12 and all(c["source"] == "합성" for c in cases)
+
+
+# ---------- 대출 광고 ----------
+@pytest.mark.parametrize("text, expected", [
+    ("내 통장에 비상금이 90초면 뚝딱", [("90초면 뚝딱", "대출과장", "금소법-대출-01")]),
+    ("오늘 승인, 바로 입금되는 직장인 신용대출", [("오늘 승인, 바로 입금", "대출과장", "금소법-대출-01")]),
+    ("직장인 신용대출 최저 연 3.9%", [("최저 연 3.9%", "대출금리오인", "금소법-대출-02")]),
+    ("하루 이자 330원으로 100만 원 대출", [("하루 이자 330원", "대출금리오인", "금소법-대출-03")]),
+])
+def test_loan_rules(text, expected):
+    assert [(f.span, f.category, f.clause_ids[0]) for f in rules.detect(text)] == expected
+
+
+@pytest.mark.parametrize("text", [
+    "신용대출 최저 연 4.1% ~ 최고 연 9.8%. 금리는 개인 신용도에 따라 달라집니다.",  # 최고금리를 함께 적음
+    "대출 심사 후 승인되면 당일 입금될 수 있습니다.",
+    "3분이면 대출 한도를 조회할 수 있어요.",
+    "대출 연체이자는 하루 단위로 계산됩니다.",
+    "적금 하루 1,000원으로 시작하세요.",  # 저축 금액이지 대출이자가 아님
+])
+def test_loan_rules_leave_factual_text_alone(text):
+    assert rules.detect(text) == []
+
+
+def test_loan_checklist_skips_deposit_only_items():
+    from review.checklist import check
+    status = {r["key"]: r["status"] for r in check("새봄은행 신용대출 최저 연 4.1% ~ 최고 연 9.8%")["rows"]}
+    assert status["protection"] == status["rate_basis"] == "해당 없음"
+    # 예금 문구와 '예금자보호'라는 말은 대출로 보지 않는다
+    deposit = {r["key"]: r["status"] for r in check("예금자보호 대상 적금, 대출 고객 우대 연 2.0%")["rows"]}
+    assert deposit["protection"] == "있음" and deposit["rate_basis"] == "없음"
+
+
+def test_loan_guidance_is_used_only_for_loan_ads(reviewer):
+    from review.judge import system_prompt
+    assert "대출과장" in system_prompt(True) and "대출" not in system_prompt(False)
+    loan_ids = set(rules.LOAN_CLAUSES)
+    assert loan_ids <= {c["id"] for c in reviewer.retrieve("앱으로 신청하는 신용대출", [])}
+    deposit = reviewer.retrieve("최저 연 2% 이자를 하루 단위로 주는 적금", [])
+    assert len(deposit) >= 4 and not loan_ids & {c["id"] for c in deposit}
+
+
+def test_loan_eval_sets_load():
+    from review.evaluation import load_cases
+    for name, n in (("loan", 22), ("loan_holdout", 16)):
+        assert len(load_cases(pathlib.Path(__file__).parent.parent / "data" / "eval" / f"{name}.jsonl")) == n

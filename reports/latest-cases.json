@@ -1,14 +1,14 @@
 {
-  "run_at": "2026-12-11 14:17",
+  "run_at": "2026-12-22 14:45",
   "model": "gemini-flash-latest",
   "embedding": "gemini-embedding-001",
-  "prompt_version": "v4",
+  "prompt_version": "v6",
   "dataset": "data/eval/cases.jsonl",
   "n_cases": 45,
   "n_violation": 30,
   "n_compliant": 15,
   "llm_errors": 0,
-  "seconds": 137.6,
+  "seconds": 61.4,
   "engines": {
     "rules": {
       "summary": {
@@ -1960,7 +1960,7 @@
             {
               "category": "수익보장·단정",
               "span": "이자만 9만 원!",
-              "type": "수익 단정 및 금리조건 미표기",
+              "type": "이자 단정적 표현",
               "located": true
             }
           ],
@@ -2172,7 +2172,7 @@
             {
               "category": "금리조건미표기",
               "span": "최고 연 3.2%",
-              "type": "우대조건 미표기",
+              "type": "우대조건 표기 누락",
               "located": true
             }
           ],
@@ -3119,7 +3119,7 @@
             {
               "category": "수익보장·단정",
               "span": "이자만 9만 원!",
-              "type": "수익 단정 및 금리조건 미표기",
+              "type": "이자 단정적 표현",
               "located": true
             }
           ],
@@ -3331,7 +3331,7 @@
             {
               "category": "금리조건미표기",
               "span": "최고 연 3.2%",
-              "type": "우대조건 미표기",
+              "type": "우대조건 표기 누락",
               "located": true
             }
           ],

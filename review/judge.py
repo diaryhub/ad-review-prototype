@@ -12,13 +12,22 @@ from langchain_openai import ChatOpenAI
 from review import checklist, factcheck, rules
 from review.config import Settings
 from review.rag import RegulationIndex, load_clauses
-from review.rules import CATEGORY_GUIDE, CATEGORIES, Finding
+from review.rules import CATEGORIES, Finding, category_guide
 
 log = logging.getLogger(__name__)
 RISKS = {"높음": "높음", "중간": "중간", "낮음": "낮음", "high": "높음", "medium": "중간", "low": "낮음"}
-PROMPT_VERSION = "v4"  # 프롬프트를 바꾸면 올린다 (평가 캐시 구분용)
+PROMPT_VERSION = "v6"  # 프롬프트를 바꾸면 올린다 (평가 캐시 구분용)
 
-SYSTEM_PROMPT = f"""너는 은행 준법감시부의 금융광고 심의 담당자다. 금융소비자보호법과 금융광고 가이드라인에 비추어
+LOAN_GUIDE = """- 대출 광고는 대출과장·대출금리오인으로 판단한다. 최저금리와 최고금리(또는 금리 범위)를 함께 적었으면 금리는 지적하지 않는다.
+  신청·한도 조회가 간편하다는 사실, '심사 후 승인되면 입금될 수 있습니다'처럼 조건을 밝힌 안내는 위반이 아니다.
+  '쉽고 빠른 대출'처럼 단정 없이 간편함과 빠름만 강조한 표현은 낮음으로 지적한다. 대출에는 예금자보호·세전·단리 표시를 요구하지 않는다.
+"""
+
+
+def system_prompt(loan: bool) -> str:
+    """대출 기준은 대출 광고일 때만 넣는다."""
+    loan_guide = LOAN_GUIDE if loan else ""
+    return f"""너는 은행 준법감시부의 금융광고 심의 담당자다. 금융소비자보호법과 금융광고 가이드라인에 비추어
 광고 문구에서 위반 소지가 있는 구간을 찾는다.
 
 반드시 지킬 것:
@@ -26,7 +35,7 @@ SYSTEM_PROMPT = f"""너는 은행 준법감시부의 금융광고 심의 담당�
 - 판정 근거는 아래 '참고 조항'에 있는 조항만 쓰고, clause_ids에는 그 ID만 적는다.
 - span은 광고 문구에 실제로 있는 글자를 한 글자도 바꾸지 않고 그대로 옮긴다. 가능한 한 짧게 문제 표현만 잡는다.
 - category는 아래 정의 중 하나를 고른다:
-{CATEGORY_GUIDE}
+{category_guide(loan)}
 - risk는 높음(원금·수익 보장 오인 등 소비자 피해가 큰 것), 중간(금리·조건 표시 미흡), 낮음(표현 개선 권고) 중 하나.
 - suggestion은 그 구간 대신 그대로 쓸 수 있는 대체 문구다. 상품설명서 조항에 기본금리 같은 사실이 있으면 그 숫자를 쓴다.
   모르는 날짜·숫자를 지어내지 말고 '[판매기간 입력]'처럼 담당자가 채울 칸으로 둔다. 지워야 하면 "삭제"라고 쓴다.
@@ -36,7 +45,7 @@ SYSTEM_PROMPT = f"""너는 은행 준법감시부의 금융광고 심의 담당�
 - 금리조건미표기는 금리를 쓰면서 기본금리가 없거나, 최고금리에 '우대조건 충족 시' 같은 조건 표시가 없을 때만 지적한다.
   기본금리와 조건 표시가 모두 있으면, 우대 항목별 금리를 일일이 나열하지 않았다는 이유로 지적하지 않는다
   (항목별 상세는 상품설명서에서 안내한다).
-- 레이아웃 정보가 주어지면 작은 글씨로만 적힌 조건·유의사항도 판단한다(이때 span은 그 작은 글씨 문구).
+{loan_guide}- 레이아웃 정보가 주어지면 작은 글씨로만 적힌 조건·유의사항도 판단한다(이때 span은 그 작은 글씨 문구).
 - revised_text는 지적 사항을 모두 반영한 전체 수정안이다.
 
 다음 JSON 하나만 출력한다:
@@ -72,11 +81,16 @@ def veto(llm_found: list[Finding], text: str) -> list[Finding]:
 
     - 기본금리와 조건 표시가 모두 있는 문구의 금리조건미표기
     - 부정하는 문맥의 지적 ('원금 보장되지 않습니다')
+    - 최저·최고금리를 함께 적은 대출 문구의 금리 지적 (하루 단위 이자 지적은 남긴다)
     """
     rates_ok = rules.rates_properly_stated(text)
+    loan_rates_ok = rules.loan_only(text) and bool(rules.LOAN_RATE_RANGE.search(text))
     out = []
     for f in llm_found:
         if f.category == "금리조건미표기" and rates_ok:
+            continue
+        if (loan_rates_ok and f.category in ("금리조건미표기", "대출금리오인")
+                and not re.search(r"하루|매일|1일|일\s*이자", f.span)):
             continue
         if f.start is not None and rules.negated(text, f.start, f.end):
             continue
@@ -156,14 +170,20 @@ class Reviewer:
     def retrieve(self, text: str, hints: list[Finding]) -> list[dict]:
         found: dict[str, dict] = {}
         queries = [text] + [f"{h.type}: {h.span}" for h in hints]
+        loan = rules.is_loan(text)
         for q in queries:
-            for c in self.index.search(q, k=4):
+            hits = self.index.search(q, k=4 + (0 if loan else len(rules.LOAN_CLAUSES)))
+            if not loan:  # 예금·적금 문구에는 대출 조항을 근거로 쓰지 않는다
+                hits = [c for c in hits if c["id"] not in rules.LOAN_CLAUSES][:4]
+            for c in hits:
                 if c["id"] not in found or c["score"] > found[c["id"]]["score"]:
                     found[c["id"]] = {**c, "via": "검색"}
         clauses = load_clauses()
         # 규칙이 지목한 조항과 문구에 나온 상품의 설명서는 검색 순위와 상관없이 넣는다
         product = rules.match_product(text)
         must = {cid for h in hints for cid in h.clause_ids} | ({product["id"]} if product else set())
+        if loan:  # 대출 광고면 대출 조항을 늘 함께 본다
+            must |= set(rules.LOAN_CLAUSES)
         for cid in must:
             if cid not in found and cid in clauses:
                 found[cid] = {**clauses[cid], "score": None, "via": "규칙·상품 매칭"}
@@ -178,7 +198,7 @@ class Reviewer:
             lines = "\n".join(f"- ({b['size']}) {b['text']}" for b in layout)
             user += f"\n\n레이아웃 정보(이미지에서 읽은 글자와 상대 크기):\n{lines}"
         resp = self.llm.bind(response_format={"type": "json_object"}).invoke(
-            [SystemMessage(SYSTEM_PROMPT), HumanMessage(user)])
+            [SystemMessage(system_prompt(rules.is_loan(text))), HumanMessage(user)])
         return _parse_json(resp.content if isinstance(resp.content, str) else str(resp.content))
 
     def review(self, text: str, layout: list[dict] | None = None) -> dict:
