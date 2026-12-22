@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))  # Streamlit Cloud에서도 review 패키지를 �
 
 from capture import camera_uploader  # noqa: E402
 from engine import EngineError, get_engine, secrets_to_env  # noqa: E402
+from menu import page, page_menu  # noqa: E402
 
 secrets_to_env()  # review 설정을 읽기 전에 Secrets의 API 키를 환경 변수로
 
@@ -41,7 +42,8 @@ RISK_STYLE = {"높음": ("#e53e3e", "rgba(229,62,62,.22)"),
               "중간": ("#dd6b20", "rgba(237,137,54,.24)"),
               "낮음": ("#b7950b", "rgba(214,178,0,.24)")}
 
-st.set_page_config(page_title="광고·문구 심의", page_icon="🔍", layout="wide")
+st.set_page_config(page_title="광고·문구 심의", page_icon="🔍", layout="wide",
+                   initial_sidebar_state="collapsed")
 st.markdown(
     """
     <style>
@@ -67,7 +69,7 @@ st.markdown(
       .steps {font-size: 1rem; margin: 2px 0 12px;}
       .steps .off {opacity: .4;}
       @media (max-width: 640px) {
-        .block-container {padding: 1rem .8rem 3rem;}
+        .block-container {padding: 3.2rem .8rem 3rem;}  /* 위쪽 햄버거 버튼 줄만큼 띄운다 */
         .ad-text {font-size: 1.1rem; line-height: 1.9rem;}
       }
     </style>
@@ -220,8 +222,11 @@ def summary_chips(res: dict) -> None:
 
 
 # ---------- 사이드바 ----------
+PAGES = {"📝 문구 심의": "text", "🖼️ 이미지 심의": "image", "📚 규정 문서": "regs", "📊 평가 결과": "eval"}
 engine = get_engine()
 with st.sidebar:
+    current = page_menu(PAGES)
+    st.divider()
     st.subheader("실행 정보")
     h = run(engine.health)
     if h:
@@ -235,11 +240,9 @@ with st.sidebar:
 st.title("광고·문구 심의")
 st.caption("광고 문구나 배너 캡처를 넣으면 관련 규정을 찾아 위반 소지가 있는 구간, 근거 조항, 수정안을 보여 줍니다.")
 
-# 선택한 탭을 서버와 주소(?tab=)에 기억한다: 카메라 앱에서 돌아와 다시 연결되거나 페이지가 새로 열려도 같은 탭
-tab_text, tab_image, tab_regs, tab_eval = st.tabs(["📝 문구 심의", "🖼️ 이미지 심의", "📚 규정 문서", "📊 평가 결과"],
-                                                  key="tab", on_change="rerun", bind="query-params")
+st.subheader(current)
 
-with tab_text:
+with page("text"):
     row = st.container(horizontal=True)  # 칸을 나누지 않고 줄바꿈해서 버튼 이름이 잘리지 않는다
     for label, sample in SAMPLES.items():
         if row.button(label):
@@ -285,7 +288,7 @@ def reset_image() -> None:
     ss.cam_key += 1
 
 
-with tab_image:
+with page("image"):
     st.markdown("광고물을 휴대폰으로 찍거나 캡처를 올리면 **글자를 먼저 읽어 보여 주고**, 확인을 받은 뒤 판정합니다.")
     stage = 0 if not ss.img_read else 2 if ss.image_result else 1
     st.markdown('<div class="steps">' + " → ".join(
@@ -374,7 +377,7 @@ with tab_image:
         revised_box(res)
         retrieved_table(res)
 
-with tab_regs:
+with page("regs"):
     regs = run(engine.regulations) or []
     st.caption("판정 근거로 검색되는 문서입니다. 시연용 요약본이므로 원문으로 교체해야 합니다.")
     for source in dict.fromkeys(r["source"] for r in regs):
@@ -403,7 +406,7 @@ def previous_report(stem: str, current_version: str) -> dict | None:
     return None
 
 
-with tab_eval:
+with page("eval"):
     latest = sorted(REPORTS.glob("latest-*.json")) if REPORTS.exists() else []
     if not latest:
         st.info("아직 평가 결과가 없어요. `python scripts/evaluate.py`를 실행하면 여기에 표시됩니다.")
