@@ -229,8 +229,9 @@ def highlighted(text: str, findings: list[dict]) -> None:
         if f["start"] < pos:
             continue
         out.append(esc(text[pos:f["start"]]))
-        out.append(f'<mark class="{RISK_CLASS.get(f["risk"], "mid")}">{esc(text[f["start"]:f["end"]])}'
-                   f'<span class="num">{esc(f["no"])}</span></mark>')
+        span = text[f["start"]:f["end"]]  # 줄이 바뀔 때 번호만 다음 줄로 떨어지지 않게 마지막 글자와 묶는다
+        out.append(f'<mark class="{RISK_CLASS.get(f["risk"], "mid")}">{esc(span[:-1])}<span style="white-space:nowrap">{esc(span[-1:])}'
+                   f'<span class="num">{esc(f["no"])}</span></span></mark>')
         pos = f["end"]
     out.append(esc(text[pos:]))
     used = [r for r in RISK_CLASS if any(f["risk"] == r for f in spans)]
