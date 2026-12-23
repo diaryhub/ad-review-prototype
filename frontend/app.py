@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import json
 import sys
 from pathlib import Path
 
@@ -26,9 +25,6 @@ from review import checklist, factcheck  # noqa: E402
 
 SAMPLE_BANNER = ROOT / "data" / "samples" / "banner.png"
 SIZE_KO = {"large": "큰 글씨", "medium": "보통", "small": "작은 글씨"}
-REPORTS = ROOT / "reports"
-ENGINE_NAMES = {"rules": "규칙만", "llm": "AI만", "hybrid": "AI + 규칙",
-                "photo": "사진 → 판정", "gold": "정답 글자 → 판정"}  # 뒤의 둘은 사진 평가 (evaluate_photos.py)
 NL = chr(10)
 SAMPLES = {
     "적금 광고": "원금 걱정 없는 최고 연 5% 적금!",
@@ -76,14 +72,13 @@ def run(fn, *args):
 
 
 # ---------- 사이드바 ----------
-PAGES = {"📝 문구 심의": "text", "🖼️ 이미지 심의": "image", "📚 규정 문서": "regs", "📊 평가 결과": "eval"}
+PAGES = {"📝 문구 심의": "text", "🖼️ 이미지 심의": "image", "📚 규정 문서": "regs"}
 engine = get_engine()
 PHONE = is_phone()  # PC에서는 사진 찍기를 숨기고 파일 올리기를 먼저 보여 준다
 ABOUT = {
     "text": "광고 문구를 붙여넣으면 문제 되는 표현과 근거 조항, 고친 문구를 보여 줍니다.",
     "image": ("광고물을 찍거나 캡처를" if PHONE else "광고 사진이나 캡처를") + " 올리면 글자를 먼저 읽어 보여 주고, 확인을 받은 뒤 판정합니다.",
     "regs": "판정할 때 근거로 찾는 문서입니다. 시연용 요약본이라 실제로 쓰려면 원문으로 바꿔야 합니다.",
-    "eval": "정답을 아는 시험 문구로 잰 점수입니다. 시험 문구는 직접 만든 초안이라 참고로만 봐 주세요.",
 }
 with st.sidebar:
     ui.show('<div class="side-brand">광고·문구 심의<small>금소법 1차 검토 도우미</small></div>')
@@ -102,7 +97,7 @@ ui.hide_pages([k for name, k in PAGES.items() if name != current])
 ui.header(current.split(" ", 1)[1], ABOUT[PAGES[current]])
 
 with page("text"):
-    text = st.text_area("심의할 광고 문구", key="ad_text", height=120)
+    text = st.text_area("심의할 광고 문구", key="ad_text", height="content")
     row = st.container(horizontal=True, vertical_alignment="center", gap="small", key="samples")  # 자리가 모자라면 줄을 바꾼다
     row.caption("예시로 해 보기", width="content")
     for label, sample in SAMPLES.items():
@@ -255,105 +250,3 @@ with page("regs"):
         with st.expander(f"{source} ({len(group)})", expanded=bool(word)):
             ui.show("".join(f'<div class="row"><div><b>{ui.esc(r["title"])}</b> <span class="u-dim">{ui.esc(r["id"])}</span>'
                             f'<br>{ui.esc(r["text"])}</div></div>' for r in group))
-
-SET_LABELS = {"cases": "개발 세트",
-              "factcheck": "숫자 대조 세트",
-              "loan": "대출 세트 (개발)",
-              "loan_holdout": "대출 검증 세트 (봉인)",
-              "holdout": "검증 세트 1 (사용함)",
-              "holdout2": "검증 세트 2 (봉인)",
-              "photo": "사진 세트 (직접 촬영)",
-              "photo_synth": "합성 사진 (흐름 확인용)"}
-SEALED = {"holdout2", "loan_holdout"}  # 틀린 목록을 보지 않는 세트: 점수만 보여 준다 (data/eval/README.md)
-
-
-def previous_report(stem: str, current_version: str) -> dict | None:
-    """같은 세트에서 프롬프트 버전이 다른 가장 최근 보고서 (개선 전후 비교용)."""
-    for f in sorted(REPORTS.glob(f"eval-{stem}-*.json"), reverse=True):
-        r = json.loads(f.read_text(encoding="utf-8"))
-        if r.get("prompt_version") != current_version and "llm" in r["engines"]:
-            return r
-    return None
-
-
-with page("eval"):
-    latest = sorted(REPORTS.glob("latest-*.json")) if REPORTS.exists() else []
-    if not latest:
-        st.info("아직 평가 결과가 없어요. `python scripts/evaluate.py`를 실행하면 여기에 표시됩니다.")
-    else:
-        stems = [f.stem.removeprefix("latest-") for f in latest]
-        stem = st.selectbox("시험 문구 묶음", stems, width=420, format_func=lambda s: SET_LABELS.get(s, s))
-        rep = json.loads((REPORTS / f"latest-{stem}.json").read_text(encoding="utf-8"))
-        prev = previous_report(stem, rep["prompt_version"])
-        engines = list(rep["engines"])
-        st.caption(f"시험 문구 {rep['n_cases']}건 (위반 {rep['n_violation']}, 준수 {rep['n_compliant']}) · {rep['run_at']} 채점 · "
-                   f"{rep['model']} · 지시문 {rep['prompt_version']} · AI 호출 실패 {rep['llm_errors']}건"
-                   + (f" · 이전 지시문({prev['prompt_version']})과 달라진 점수는 괄호로 표시" if prev else ""))
-
-        def p(x):
-            return None if x is None else round(x * 100)
-
-        if rep.get("kind") == "photo":
-            o = rep["ocr"]
-            st.markdown("**사진 평가**: 같은 광고를 ① 사진으로 넣었을 때와 ② 정답 글자를 그대로 넣었을 때를 나란히 채점합니다. "
-                        "차이가 *글자 읽기 때문에 잃는 점수*이고, 작은 글씨 지적은 글자 크기를 알아야 해서 ①에서만 나올 수 있습니다.")
-            if stem == "photo_synth":
-                st.warning("합성 사진은 문구를 그려 휴대폰 사진처럼 비튼 것이라 실제 사진보다 깨끗합니다. "
-                           "흐름 확인용이며, 실제 성능은 ‘사진 세트 (직접 촬영)’ 점수로 말해 주세요.")
-            oc = st.columns(3)
-            oc[0].metric("글자 정확도 (평균)", f"{p(o['mean'])}%")
-            oc[1].metric("가장 낮은 사진", f"{p(min(c['acc'] for c in o['cases']))}%")
-            oc[2].metric("글자 읽기 실패", f"{o['failed']}건")
-            with st.expander("사진별 글자 정확도"):
-                st.dataframe([{"사진": c["id"], "출처": c["source"], "글자 정확도(%)": p(c["acc"]), "실패": c["error"] or ""}
-                              for c in o["cases"]], hide_index=True, width="stretch")
-
-        metrics = [("위반 문구를 찾은 비율", "높을수록 좋음", "case_recall"),
-                   ("문제없는 문구를 잘못 지적", "낮을수록 좋음", "case_false_positive_rate"),
-                   ("지적이 맞은 비율", "지적한 것 중 정답 (정밀도)", "finding_precision"),
-                   ("정답 지적을 찾은 비율", "정답 중 찾아낸 것 (재현율)", "finding_recall"),
-                   ("종합 점수 (F1)", "위 두 가지를 합친 점수, 1.00이 만점", "finding_f1")]
-        rows = []
-        for label, desc, key in metrics:
-            cells = []
-            for e in engines:
-                v = rep["engines"][e]["summary"][key]
-                old = ((prev["engines"].get(e, {}).get("summary") or {}).get(key)) if prev else None
-                if v is None:
-                    cells.append(("–", 0, ""))
-                elif key == "finding_f1":
-                    d = round(v - old, 2) if old is not None else 0
-                    cells.append((f"{v:.2f}", v * 100, f"({d:+.2f})" if d else ""))
-                else:
-                    d = p(v) - p(old) if old is not None else 0
-                    cells.append((f"{p(v)}%", p(v), f"({d:+d}%p)" if d else ""))
-            rows.append((label, desc, cells))
-        ui.compare_table([ENGINE_NAMES[e] for e in engines], rows, engines.index("photo") if "photo" in engines else len(engines) - 1)
-
-        ui.heading("위반 종류별로 찾은 비율", "%")
-        cats = [c for c in rep["engines"][engines[0]]["summary"]["by_category"]
-                if rep["engines"][engines[0]]["summary"]["by_category"][c]["expected"]]
-        st.bar_chart({ENGINE_NAMES[e]: {c: p(rep["engines"][e]["summary"]["by_category"].get(c, {}).get("recall")) or 0
-                                        for c in cats} for e in engines}, stack=False, horizontal=True, height=320,
-                     color=[{"rules": "#9AA3B2", "llm": "#E39AA2", "gold": "#9AA3B2"}.get(e, "#C53A48") for e in engines])
-
-        ui.heading("난이도별로 맞게 판정한 비율", "%")
-        levels = rep["engines"][engines[0]]["summary"]["by_level"]
-        st.dataframe([{"난이도": lv, "건수": v["cases"],
-                       **{ENGINE_NAMES[e]: p(rep["engines"][e]["summary"]["by_level"][lv]["case_accuracy"]) for e in engines}}
-                      for lv, v in levels.items()], hide_index=True, width="stretch")
-
-        ui.heading("틀린 목록")
-        if stem in SEALED:
-            st.info("봉인된 검증 세트라 틀린 목록을 보여 주지 않습니다. 이 목록을 보고 고치면 검증 세트 역할을 잃어요. "
-                    "수정은 개발 세트의 오류만 보고 하세요.")
-        for e in ([] if stem in SEALED else engines):
-            sc = rep["engines"][e]["scores"]
-            missed = [f"{s['id']} · {m['category']} · “{m['span']}”" for s in sc for m in s["missed"]]
-            fa = [f"{s['id']} · {f['category']} · “{f['span']}”" for s in sc for f in s["false_alarms"]]
-            with st.expander(f"{ENGINE_NAMES[e]} — 놓친 지적 {len(missed)}건 · 잘못된 지적 {len(fa)}건"):
-                c1, c2 = st.columns(2)
-                c1.markdown("**놓친 지적**")
-                c1.markdown(NL.join(f"- {x}" for x in missed) or "없음")
-                c2.markdown("**잘못된 지적**")
-                c2.markdown(NL.join(f"- {x}" for x in fa) or "없음")

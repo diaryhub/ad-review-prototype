@@ -24,7 +24,8 @@ CSS = """
                                     font-weight: 700; font-size: .98rem; pointer-events: none;}
   [data-testid="InputInstructions"] {display: none;}  /* 영어 안내(Press Ctrl+Enter…) */
   [data-testid="stBaseButton-primary"] {min-height: 46px; padding: 0 26px; font-weight: 700;}
-  [data-testid="stTextArea"] textarea {font-size: 1.05rem; line-height: 1.65;}
+  /* 크기 조절 손잡이는 없애고, 글 길이에 맞춰 칸이 늘어난다 (너무 길면 칸 안에서 스크롤) */
+  [data-testid="stTextArea"] textarea {font-size: 1.05rem; line-height: 1.65; resize: none; min-height: 118px; max-height: 45vh; overflow-y: auto;}
   .u h1, .u h2, .u h3, .u p, .u ul, .u table {margin: 0; padding: 0;}
   .u {line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere;}
   .u .u-h {font-size: 1.15rem; font-weight: 700; margin: 0;}
@@ -100,13 +101,6 @@ CSS = """
   .cmp th, .cmp td {text-align: left; padding: 11px 10px 11px 0; border: 0; border-top: 1px solid var(--line); vertical-align: top;}
   .cmp thead th {border-top: 0; font-weight: 600; opacity: .72; font-size: .9rem;}
   .cmp tbody th {font-weight: 600;}
-  .cmp tbody th small {display: block; font-weight: 400; opacity: .7; font-size: .86rem;}
-  .cmp .v {white-space: nowrap; font-size: 1.3rem; font-weight: 700; line-height: 1.3;}
-  .cmp .best .v {color: color-mix(in srgb, var(--red) 82%, currentColor);}
-  .cmp .diff {font-size: .84rem; opacity: .75; margin-left: 6px; font-weight: 500;}
-  .cmp .bar {height: 5px; border-radius: 3px; background: var(--soft); margin-top: 5px; max-width: 170px;}
-  .cmp .bar i {display: block; height: 100%; border-radius: 3px; background: #8a92a0;}
-  .cmp .best .bar i {background: var(--red);}
   .cmp .off {color: color-mix(in srgb, var(--red) 80%, currentColor); font-weight: 700;}
 
   .empty {border: 1.5px dashed var(--line); border-radius: 14px; padding: 26px 24px;}
@@ -149,7 +143,7 @@ CSS = """
     .ad-text {font-size: 1.12rem; line-height: 2rem; padding: 14px 16px;}
     .fx, .panel {padding: 15px 16px;}
     .empty ul {grid-template-columns: 1fr; gap: 10px;}
-    .cmp {font-size: .9rem;} .cmp .v {font-size: 1.08rem;} .cmp tbody th small {display: none;} .cmp .diff {display: block; margin: 0;}
+    .cmp {font-size: .9rem;}
     [class*="st-key-photo_"] img {max-height: 50vh;}
   }
 </style>
@@ -302,15 +296,3 @@ def retrieved_table(result: dict) -> None:
               "비슷한 정도": c["score"], "찾은 방법": plain(c["via"])} for c in result["retrieved"]],
             hide_index=True, width="stretch")
         st.caption(f"판정 방식: {plain(result['engine'])}")
-
-
-# ---------- 평가 결과 ----------
-def compare_table(names: list[str], rows: list[tuple[str, str, list[tuple[str, float, str]]]], best: int) -> None:
-    """방법별 점수 비교. rows = [(지표, 설명, [(값, 막대 0~100, 변화), ...])]. best번째(실제로 쓰는 방식)를 강조한다."""
-    cls = lambda i: ' class="best"' if i == best else ""  # noqa: E731
-    show('<section class="panel"><table class="cmp"><thead><tr><th>지표</th>' + "".join(f"<th>{esc(n)}</th>" for n in names)
-         + "</tr></thead><tbody>" + "".join(
-             f'<tr><th>{esc(label)}<small>{esc(desc)}</small></th>' + "".join(
-                 f'<td{cls(i)}><span class="v">{esc(v)}</span>' + (f'<span class="diff">{esc(d)}</span>' if d else "")
-                 + f'<div class="bar"><i style="width:{max(0, min(100, bar)):.0f}%"></i></div></td>'
-                 for i, (v, bar, d) in enumerate(cells)) + "</tr>" for label, desc, cells in rows) + "</tbody></table></section>")
