@@ -310,9 +310,9 @@ def test_is_phone_by_user_agent():
     from pathlib import Path
 
     spec = importlib.util.spec_from_file_location(
-        "capture", Path(__file__).resolve().parent.parent / "frontend" / "capture.py")
-    capture = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(capture)
+        "device", Path(__file__).resolve().parent.parent / "frontend" / "device.py")
+    device = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(device)
 
     phones = [
         "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 "
@@ -325,5 +325,5 @@ def test_is_phone_by_user_agent():
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
     ]
-    assert all(capture.is_phone(u) for u in phones)
-    assert not any(capture.is_phone(u) for u in pcs)
+    assert all(device.is_phone(u) for u in phones)
+    assert not any(device.is_phone(u) for u in pcs)

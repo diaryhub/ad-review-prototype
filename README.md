@@ -18,7 +18,7 @@
 | 판정 엔진: 검색 → LLM JSON 판정 → 구간 위치 | `review/judge.py` |
 | 이미지 심의: 사진 다듬기 → Vision LLM 글자·위치 판독 → 확인·수정 → 판정, 번호 표시 | `review/vision.py` |
 | API (FastAPI, 8000) | `review/api.py` — `POST /review/text`, `POST /image/read`, `POST /image/judge`, `POST /review/image`(한 번에), `GET /regulations` |
-| 화면 (Streamlit, 8501) | `frontend/app.py`, 엔진 연결 `frontend/engine.py` (API 서버 또는 앱 내장), 카메라 앱 촬영 버튼 `frontend/capture.py`, 햄버거 메뉴 `frontend/menu.py` (PC는 왼쪽, 모바일은 오른쪽에서 열림) |
+| 화면 (Streamlit, 8501) | `frontend/app.py`, 엔진 연결 `frontend/engine.py` (API 서버 또는 앱 내장), 카메라 앱 촬영 버튼 `frontend/capture.py`, PC·휴대폰 구분 `frontend/device.py`, 햄버거 메뉴 `frontend/menu.py` (PC는 왼쪽, 모바일은 오른쪽에서 열림) |
 | 샘플 가상 배너 | `data/samples/banner.png` (`scripts/make_sample_banner.py`로 다시 생성) |
 
 ## 실행

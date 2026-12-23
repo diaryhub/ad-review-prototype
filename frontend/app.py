@@ -15,7 +15,8 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # Streamlit Cloud에서도 review 패키지를 찾게 한다
 
-from capture import camera_uploader, is_phone  # noqa: E402
+from capture import camera_uploader  # noqa: E402
+from device import is_phone  # noqa: E402
 from engine import EngineError, get_engine, secrets_to_env  # noqa: E402
 from menu import page, page_menu  # noqa: E402
 
