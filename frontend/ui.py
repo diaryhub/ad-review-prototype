@@ -41,6 +41,8 @@ CSS = """
   .u-head h1 {font-size: 2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.25;}
   .u-head p {margin-top: 6px; opacity: .75; font-size: 1rem;}
 
+  [class*="st-key-my_reg_"] {border-radius: 14px;}
+
   /* 단계 표시 */
   .steps {display: flex; align-items: center; gap: 10px; font-size: .96rem;}
   .steps span {display: flex; align-items: center; gap: 8px; white-space: nowrap; opacity: .55;}
@@ -240,13 +242,15 @@ def finding_cards(findings: list[dict]) -> None:
     cards = []
     for f in findings:
         by = {"LLM": "AI가 찾음", "규칙": "규칙이 찾음"}.get(f["source"], f["source"])
+        own = '<span class="tag na">내가 넣은 규정</span>' if any(c["source"] == "직접 넣은 규정" for c in f["clauses"]) else ""
+        quote = f"“{esc(f['span'])}”" if f["span"] else "문구에 빠진 내용"
         fix = "이 표현은 삭제하세요" if f["suggestion"].strip() == "삭제" else f["suggestion"]
         clauses = "".join(f'<p><b>{esc(c["title"])}</b> <span class="u-dim">{esc(c["source"])} · {esc(c["id"])}</span><br>{esc(c["text"])}</p>'
                           for c in f["clauses"])
         cards.append(
             f'<article class="fx {RISK_CLASS.get(f["risk"], "mid")}"><div class="fx-top"><span class="num">{esc(f["no"])}</span>'
-            f'<b>{esc(f["type"])}</b><span class="tag">위험도 {esc(f["risk"])}</span></div>'
-            f'<p class="fx-q">“{esc(f["span"])}”</p><p>{esc(f["reason"])}</p>'
+            f'<b>{esc(f["type"])}</b>{own}<span class="tag">위험도 {esc(f["risk"])}</span></div>'
+            f'<p class="fx-q">{quote}</p><p>{esc(f["reason"])}</p>'
             + (f'<div class="fx-fix"><small>수정 제안</small>{esc(fix)}</div>' if fix else "")
             + (f'<details><summary>근거 조항 {len(f["clauses"])}개 보기 <span class="fx-by">({esc(by)})</span></summary>{clauses}</details>'
                if clauses else f'<p class="fx-by">{esc(by)}</p>') + "</article>")

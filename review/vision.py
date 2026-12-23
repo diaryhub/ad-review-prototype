@@ -187,7 +187,8 @@ def read_image(settings: Settings, image: bytes, mime: str) -> dict:
             "boxed_png": base64.b64encode(draw_blocks(image, blocks)).decode()}
 
 
-def judge_blocks(reviewer: Reviewer, image: bytes, blocks: list[dict], how: str = "") -> dict:
+def judge_blocks(reviewer: Reviewer, image: bytes, blocks: list[dict], how: str = "",
+                 extra: list[dict] | None = None) -> dict:
     """2단계: 담당자가 확인·수정한 글자 블록으로 판정하고, 사진에 지적 번호를 그린다.
 
     include가 False인 블록(배경 간판 등)은 빼고, 남은 블록끼리 글자 크기를 다시 비교한다.
@@ -198,7 +199,7 @@ def judge_blocks(reviewer: Reviewer, image: bytes, blocks: list[dict], how: str 
     if not blocks:
         raise ValueError("판정할 글자가 없어요. 글자 블록을 하나 이상 포함해 주세요.")
     text, ranges = _block_ranges(blocks)
-    result = reviewer.review(text, layout=blocks)
+    result = reviewer.review(text, layout=blocks, extra=extra)
 
     # 판정 구간을 글자 블록에 연결
     for fd in result["findings"]:

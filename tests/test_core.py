@@ -327,3 +327,63 @@ def test_is_phone_by_user_agent():
     ]
     assert all(device.is_phone(u) for u in phones)
     assert not any(device.is_phone(u) for u in pcs)
+
+
+# ---------- 직접 넣은 규정 ----------
+def _fake_llm(reviewer, monkeypatch, findings):
+    """AI 대신 정해 둔 답을 돌려주고, AI에게 보낸 조항을 기록한다."""
+    seen = {}
+
+    def raw(text, ctx, layout=None):
+        seen["ctx"] = ctx
+        return {"findings": findings, "revised_text": "고친 문구", "summary": ""}
+
+    monkeypatch.setattr(reviewer, "llm", object())
+    monkeypatch.setattr(reviewer, "llm_raw", raw)
+    return seen
+
+
+def test_custom_regulations_are_cleaned():
+    from review import custom
+    got = custom.clean([{"title": "", "text": " 속어를 쓰지 않는다. "}, {"title": "빈 내용", "text": " "}, "글자", None,
+                        {"title": "긴 것", "text": "가" * 5000}])
+    assert [c["id"] for c in got] == ["직접-01", "직접-02"]
+    assert got[0]["title"] == got[0]["text"] == "속어를 쓰지 않는다."
+    assert len(got[1]["text"]) == custom.MAX_TEXT
+    assert len(custom.clean([{"text": f"규정 {i}"} for i in range(99)])) == custom.MAX_ITEMS
+    assert custom.clean(None) == custom.clean("x") == []
+
+
+def test_custom_regulation_reaches_ai_and_is_shown_as_ground(reviewer, monkeypatch):
+    seen = _fake_llm(reviewer, monkeypatch, [
+        {"span": "대박", "category": "기타", "risk": "낮음", "clause_ids": ["직접-01"], "suggestion": "좋은"},
+        {"span": "", "category": "필수표시누락", "risk": "중간", "clause_ids": ["직접-02"], "suggestion": "고객센터 1588-0000"}])
+    res = reviewer.review("대박 적금", extra=[{"title": "속어 금지", "text": "대박 같은 속어를 쓰지 않는다."},
+                                          {"title": "고객센터", "text": "고객센터 번호를 넣는다."}])
+    assert {"직접-01", "직접-02"} <= {c["id"] for c in seen["ctx"]}
+    assert [f["clauses"][0]["title"] for f in res["findings"]] == ["속어 금지", "고객센터"]  # 빠진 내용 지적도 남는다
+    assert res["custom"] == {"total": 2, "used": True}
+
+
+def test_custom_regulation_stays_in_one_request(reviewer, monkeypatch):
+    reviewer.review("대박 적금", extra=[{"text": "대박 같은 속어를 쓰지 않는다."}])
+    seen = _fake_llm(reviewer, monkeypatch, [{"span": "대박", "clause_ids": ["직접-01"]}])
+    res = reviewer.review("대박 적금")
+    assert not any(c["id"].startswith("직접-") for c in seen["ctx"])
+    assert res["findings"][0]["clauses"] == [] and res["custom"] == {"total": 0, "used": False}
+
+
+def test_custom_guide_only_when_needed():
+    from review.judge import CUSTOM_GUIDE, system_prompt
+    for loan in (True, False):
+        assert CUSTOM_GUIDE not in system_prompt(loan)
+        assert system_prompt(loan, True).replace(CUSTOM_GUIDE, "") == system_prompt(loan)
+
+
+def test_api_accepts_custom_regulations(monkeypatch):
+    from fastapi.testclient import TestClient
+    from review import api
+    monkeypatch.setattr(api, "reviewer", lambda: Reviewer(OFFLINE))
+    c = TestClient(api.app)
+    assert c.post("/review/text", json={"text": "대박 적금", "custom": [{"text": "속어 금지"}]}).json()["custom"]["total"] == 1
+    assert c.post("/review/text", json={"text": "대박 적금"}).json()["custom"]["total"] == 0

@@ -13,6 +13,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # Streamlit Cloud에서도 review 패키지를 찾게 한다
 
+import my_regs  # noqa: E402
 import ui  # noqa: E402
 from capture import camera_uploader  # noqa: E402
 from device import is_phone  # noqa: E402
@@ -78,7 +79,7 @@ PHONE = is_phone()  # PC에서는 사진 찍기를 숨기고 파일 올리기를
 ABOUT = {
     "text": "광고 문구를 붙여넣으면 문제 되는 표현과 근거 조항, 고친 문구를 보여 줍니다.",
     "image": ("광고물을 찍거나 캡처를" if PHONE else "광고 사진이나 캡처를") + " 올리면 글자를 먼저 읽어 보여 주고, 확인을 받은 뒤 판정합니다.",
-    "regs": "판정할 때 근거로 찾는 문서입니다. 시연용 요약본이라 실제로 쓰려면 원문으로 바꿔야 합니다.",
+    "regs": "판정할 때 근거로 쓰는 규정입니다. 필요한 규정을 직접 넣을 수도 있습니다.",
 }
 with st.sidebar:
     ui.show('<div class="side-brand">광고·문구 심의<small>금소법 1차 검토 도우미</small></div>')
@@ -92,6 +93,19 @@ with st.sidebar:
                        + f"규정 조항: {h['clauses']}개 ({h['embedding']})" + NL + NL
                        + f"이미지 판독: {'AI' if h['vision'] else '샘플 배너만'}")
 
+# 직접 넣은 규정: 심의할 때마다 함께 보낸다. 없으면 인자를 아예 넘기지 않는다
+mine = my_regs.sync()
+extra = [mine] if mine else []
+
+
+def custom_note(res: dict, used: list[dict] | None) -> None:
+    """직접 넣은 규정이 이 결과에 어떻게 쓰였는지 알린다."""
+    if (used or []) != mine:
+        st.info("이 결과가 나온 뒤에 직접 넣은 규정이 바뀌었어요. 새 규정으로 보려면 다시 심의해 주세요.")
+    elif mine and not res.get("custom", {}).get("used"):
+        st.warning("AI 판정을 하지 못해, 직접 넣은 규정은 이 결과에 쓰이지 않았어요.")
+
+
 # ---------- 본문 ----------
 ui.hide_pages([k for name, k in PAGES.items() if name != current])
 ui.header(current.split(" ", 1)[1], ABOUT[PAGES[current]])
@@ -104,7 +118,10 @@ with page("text"):
         row.button(label, type="tertiary", on_click=lambda v=sample: ss.update(ad_text=v, text_result=None))
     if st.button("심의하기", type="primary", disabled=not text.strip()):
         with st.spinner("규정을 찾고 판정하는 중…"):
-            ss.text_result = run(engine.review_text, text)
+            ss.text_result = run(engine.review_text, text, *extra)
+            ss.text_regs = mine
+    if mine:
+        st.caption(f"직접 넣은 규정 {len(mine)}개도 함께 봅니다.")
 
     res = ss.text_result
     if not res:
@@ -112,6 +129,7 @@ with page("text"):
     else:
         if res["text"].strip() != text.strip():
             st.info("문구가 바뀌었어요. 아래는 바꾸기 전 문구의 결과이니 심의하기를 다시 눌러 주세요.")
+        custom_note(res, ss.get("text_regs"))
         ui.tiles(res)
         # 휴대폰에서는 열이 세로로 쌓인다: 표시 → 전체 수정안 → 지적 카드 → 점검표
         left, right = st.columns([1, 1], gap="large")
@@ -207,7 +225,8 @@ with page("image"):
             c1, c2 = st.columns(2)
             if c1.button("판정하기", type="primary", width="stretch", disabled=not kept_text):
                 with st.spinner("규정을 찾고 판정하는 중… (10~20초)"):
-                    ss.image_result = run(engine.judge_image, rd, blocks)
+                    ss.image_result = run(engine.judge_image, rd, blocks, *extra)
+                    ss.image_regs = mine
                 st.rerun()
             if c2.button("다시 찍기" if PHONE else "다시 올리기", width="stretch"):
                 reset_image()
@@ -219,6 +238,7 @@ with page("image"):
     res = ss.image_result
     if res:
         # ③ 판정 결과
+        custom_note(res, ss.get("image_regs"))
         ui.tiles(res)
         left, right = st.columns([1, 1], gap="large")
         with left:
@@ -239,10 +259,12 @@ with page("image"):
         ui.retrieved_table(res)
 
 with page("regs"):
+    my_regs.section(can_judge=not h or not h["mode"].startswith("offline"))
     regs = run(engine.regulations) or []
-    word = st.text_input("규정에서 찾기", placeholder="예: 최고금리, 예금자보호", key="reg_word").strip()
+    word = st.text_input("기본 규정에서 찾기", placeholder="예: 최고금리, 예금자보호", key="reg_word").strip()
     shown = [r for r in regs if word in r["title"] + r["text"] + r["source"] + r["id"]]
-    ui.heading("규정 조항", f"{len(shown)}개" + (f" (전체 {len(regs)}개)" if word else ""))
+    ui.heading("기본 규정", f"{len(shown)}개" + (f" (전체 {len(regs)}개)" if word else ""))
+    st.caption("시연용 요약본입니다. 실제로 쓰려면 원문으로 바꿔야 합니다.")
     if not shown:
         st.info(f"‘{word}’이(가) 들어간 조항이 없어요. 더 짧은 낱말로 찾아 보세요.")
     for source in dict.fromkeys(r["source"] for r in shown):

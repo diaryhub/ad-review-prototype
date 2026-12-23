@@ -27,12 +27,14 @@ def reviewer() -> Reviewer:
 
 class TextRequest(BaseModel):
     text: str = Field(min_length=1, max_length=3000)
+    custom: list[dict] = Field(default=[], max_length=50, description="직접 넣은 규정: title, text")
 
 
 class JudgeRequest(BaseModel):
     image_b64: str = Field(description="/image/read가 돌려준 (줄인) 이미지")
     blocks: list[dict] = Field(description="확인·수정한 글자 블록: text, box_2d, include")
     ocr: str = ""
+    custom: list[dict] = Field(default=[], max_length=50, description="직접 넣은 규정: title, text")
 
 
 async def _image(file: UploadFile) -> tuple[bytes, str]:
@@ -80,7 +82,7 @@ def regulations() -> list[dict]:
 
 @app.post("/review/text")
 def review_text(req: TextRequest) -> dict:
-    return reviewer().review(req.text)
+    return reviewer().review(req.text, extra=req.custom)
 
 
 @app.post("/review/image")
@@ -100,7 +102,7 @@ async def image_read(file: UploadFile = File(...)) -> dict:
 @app.post("/image/judge")
 def image_judge(req: JudgeRequest) -> dict:
     """2단계: 확인·수정한 글자 블록으로 판정한다."""
-    return _run(judge_blocks, reviewer(), base64.b64decode(req.image_b64), req.blocks, req.ocr)
+    return _run(judge_blocks, reviewer(), base64.b64decode(req.image_b64), req.blocks, req.ocr, req.custom)
 
 
 @app.get("/samples/banner.png")

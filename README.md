@@ -18,7 +18,7 @@
 | 판정 엔진: 검색 → LLM JSON 판정 → 구간 위치 | `review/judge.py` |
 | 이미지 심의: 사진 다듬기 → Vision LLM 글자·위치 판독 → 확인·수정 → 판정, 번호 표시 | `review/vision.py` |
 | API (FastAPI, 8000) | `review/api.py` — `POST /review/text`, `POST /image/read`, `POST /image/judge`, `POST /review/image`(한 번에), `GET /regulations` |
-| 화면 (Streamlit, 8501) | `frontend/app.py`, 엔진 연결 `frontend/engine.py` (API 서버 또는 앱 내장), 카메라 앱 촬영 버튼 `frontend/capture.py`, PC·휴대폰 구분 `frontend/device.py`, 햄버거 메뉴 `frontend/menu.py` (PC는 왼쪽, 모바일은 오른쪽에서 열림), 화면 모양·결과 카드 `frontend/ui.py` |
+| 화면 (Streamlit, 8501) | `frontend/app.py`, 엔진 연결 `frontend/engine.py` (API 서버 또는 앱 내장), 카메라 앱 촬영 버튼 `frontend/capture.py`, PC·휴대폰 구분 `frontend/device.py`, 햄버거 메뉴 `frontend/menu.py` (PC는 왼쪽, 모바일은 오른쪽에서 열림), 화면 모양·결과 카드 `frontend/ui.py`, 직접 넣은 규정 `frontend/my_regs.py` |
 | 샘플 가상 배너 | `data/samples/banner.png` (`scripts/make_sample_banner.py`로 다시 생성) |
 
 ## 실행
@@ -36,6 +36,14 @@ python -m venv .venv
 | `openai` | `OPENAI_API_KEY` | LLM + 규칙 보완 | `text-embedding-3-small` | Vision LLM |
 | `gemini` | `GEMINI_API_KEY` | LLM + 규칙 보완 | `gemini-embedding-001` | Vision LLM |
 | `offline` | 키 없음 | 규칙 | 로컬 글자 n-gram | 샘플 배너만 (저장된 글자 위치 사용) |
+
+## 규정 직접 넣기
+
+**규정 문서** 화면에서 규정을 넣고, 고치고, 지울 수 있습니다(20개, 하나에 1,000자까지). 넣은 규정은 다음 문구·이미지 심의부터 기본 규정과 함께 AI에게 보여 주고, 이 규정에 따른 지적에는 "내가 넣은 규정" 표시가 붙습니다.
+
+- 규정은 서버가 아니라 **그 브라우저에만** 저장합니다. 다른 접속자나 다른 기기에는 보이지 않고, 브라우저 기록을 지우면 사라집니다.
+- AI 판정에만 쓰입니다. AI가 꺼져 있거나 호출에 실패하면 쓰이지 않았다고 화면에 알립니다.
+- 넣은 규정이 없으면 AI에게 보내는 지시문은 예전과 같아서 평가 점수에 영향이 없습니다.
 
 ## 휴대폰 촬영 심의 (Streamlit Cloud 시연)
 
@@ -57,7 +65,7 @@ python -m venv .venv
 3. **Secrets**에 `.streamlit/secrets.toml.example` 내용을 붙여 넣고 `GEMINI_API_KEY`를 채웁니다. `REVIEW_ENGINE = "local"`이면 API 서버 없이 앱 안에서 심의합니다.
 4. 처음 열 때와 한동안 접속이 없다가 깨어날 때 1~2분 걸립니다(규정 색인 생성). **시연 전에 미리 한 번 열어 두세요.**
 
-광고 사진은 Streamlit Cloud와 Gemini를 거칩니다. 가상 상품·배너 시연용이며, 실제 사내 광고 시안은 올리지 마세요.
+광고 사진과 직접 넣은 규정은 Streamlit Cloud와 Gemini를 거칩니다. 가상 상품·배너 시연용이며, 실제 사내 광고 시안은 올리지 마세요.
 
 ## 판정 방식
 

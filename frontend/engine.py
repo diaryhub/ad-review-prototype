@@ -60,15 +60,16 @@ class ApiEngine:
     def regulations(self) -> list[dict]:
         return self._call("GET", "/regulations")
 
-    def review_text(self, text: str) -> dict:
-        return self._call("POST", "/review/text", json={"text": text})
+    def review_text(self, text: str, custom: list[dict] | None = None) -> dict:
+        return self._call("POST", "/review/text", json={"text": text, "custom": custom or []})
 
     def read_image(self, data: bytes, name: str, mime: str) -> dict:
         return self._call("POST", "/image/read", files={"file": (name, data, mime)})
 
-    def judge_image(self, read: dict, blocks: list[dict]) -> dict:
+    def judge_image(self, read: dict, blocks: list[dict], custom: list[dict] | None = None) -> dict:
         return self._call("POST", "/image/judge",
-                          json={"image_b64": read["image_b64"], "blocks": blocks, "ocr": read["ocr"]})
+                          json={"image_b64": read["image_b64"], "blocks": blocks, "ocr": read["ocr"],
+                                "custom": custom or []})
 
 
 class LocalEngine:
@@ -100,10 +101,10 @@ class LocalEngine:
         from review.rag import load_clauses
         return list(load_clauses().values())
 
-    def review_text(self, text: str) -> dict:
+    def review_text(self, text: str, custom: list[dict] | None = None) -> dict:
         if not 0 < len(text) <= 3000:
             raise EngineError("문구는 1~3000자만 심의할 수 있어요.")
-        return self._guard(self.reviewer.review, text)
+        return self._guard(self.reviewer.review, text, None, custom)
 
     def read_image(self, data: bytes, name: str, mime: str) -> dict:
         from review.vision import read_image
@@ -111,9 +112,10 @@ class LocalEngine:
             raise EngineError("이미지는 25MB 이하만 올릴 수 있어요.")
         return self._guard(read_image, self.settings, data, mime)
 
-    def judge_image(self, read: dict, blocks: list[dict]) -> dict:
+    def judge_image(self, read: dict, blocks: list[dict], custom: list[dict] | None = None) -> dict:
         from review.vision import judge_blocks
-        return self._guard(judge_blocks, self.reviewer, base64.b64decode(read["image_b64"]), blocks, read["ocr"])
+        return self._guard(judge_blocks, self.reviewer, base64.b64decode(read["image_b64"]), blocks, read["ocr"],
+                           custom)
 
 
 @st.cache_resource(show_spinner="규정 색인을 준비하는 중… (처음 한 번)")
