@@ -13,6 +13,29 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # Streamlit Cloud에서도 review 패키지를 찾게 한다
 
+
+def refresh_modules() -> None:
+    """코드가 바뀌었으면 이미 읽어 둔 우리 모듈과 캐시(심의 엔진)를 버려 새로 읽게 한다.
+
+    Streamlit Cloud는 새 코드를 받은 뒤에도 app.py만 다시 읽고 나머지 모듈은 예전 것을 계속 쓸 때가 있다.
+    그러면 새 app.py가 예전 엔진을 불러 오류가 난다(실제로 발생). app.py는 늘 새로 읽히므로 여기서 확인한다.
+    """
+    files = [*ROOT.glob("frontend/*.py"), *ROOT.glob("review/*.py"), ROOT / "data" / "regulations.json"]
+    now = tuple(sorted((f.name, f.stat().st_mtime_ns, f.stat().st_size) for f in files))
+    if getattr(sys, "_adreview_code", None) == now:
+        return
+    ours = {f.stem for f in files if f.parent.name == "frontend"} - {"app"}
+    stale = [n for n in list(sys.modules) if n in ours or n == "review" or n.startswith("review.")]
+    for name in stale:
+        sys.modules.pop(name, None)
+    if stale:
+        st.cache_resource.clear()
+        st.cache_data.clear()
+    sys._adreview_code = now
+
+
+refresh_modules()
+
 import my_regs  # noqa: E402
 import ui  # noqa: E402
 from capture import camera_uploader  # noqa: E402
