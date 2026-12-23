@@ -302,3 +302,28 @@ def test_loan_eval_sets_load():
     from review.evaluation import load_cases
     for name, n in (("loan", 22), ("loan_holdout", 16)):
         assert len(load_cases(pathlib.Path(__file__).parent.parent / "data" / "eval" / f"{name}.jsonl")) == n
+
+
+def test_is_phone_by_user_agent():
+    """PC에서는 사진 찍기를 숨기고, 휴대폰에서는 꼭 보여 준다."""
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "capture", Path(__file__).resolve().parent.parent / "frontend" / "capture.py")
+    capture = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(capture)
+
+    phones = [
+        "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 "
+        "Chrome/130.0.0.0 Mobile Safari/537.36",
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) "
+        "Version/18.0 Mobile/15E148 Safari/604.1",
+        "",  # 기기 이름을 모르면 버튼을 남긴다
+    ]
+    pcs = [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
+    ]
+    assert all(capture.is_phone(u) for u in phones)
+    assert not any(capture.is_phone(u) for u in pcs)

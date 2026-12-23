@@ -15,7 +15,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # Streamlit Cloud에서도 review 패키지를 찾게 한다
 
-from capture import camera_uploader  # noqa: E402
+from capture import camera_uploader, is_phone  # noqa: E402
 from engine import EngineError, get_engine, secrets_to_env  # noqa: E402
 from menu import page, page_menu  # noqa: E402
 
@@ -266,7 +266,8 @@ with page("text"):
         revised_box(res)
         retrieved_table(res)
 
-STEPS = ["① 촬영·업로드", "② 글자 확인", "③ 판정"]
+PHONE = is_phone()  # PC에서는 사진 찍기를 숨기고 파일 올리기를 먼저 보여 준다
+STEPS = ["① 촬영·업로드" if PHONE else "① 업로드", "② 글자 확인", "③ 판정"]
 
 
 def start_read(data: bytes, name: str, mime: str) -> None:
@@ -289,7 +290,8 @@ def reset_image() -> None:
 
 
 with page("image"):
-    st.markdown("광고물을 휴대폰으로 찍거나 캡처를 올리면 **글자를 먼저 읽어 보여 주고**, 확인을 받은 뒤 판정합니다.")
+    st.markdown(("광고물을 휴대폰으로 찍거나 캡처를" if PHONE else "광고 사진이나 캡처를")
+                + " 올리면 **글자를 먼저 읽어 보여 주고**, 확인을 받은 뒤 판정합니다.")
     stage = 0 if not ss.img_read else 2 if ss.image_result else 1
     st.markdown('<div class="steps">' + " → ".join(
         f'<b>{n}</b>' if i == stage else f'<span class="off">{n}</span>' for i, n in enumerate(STEPS))
@@ -303,8 +305,10 @@ with page("image"):
         if ss.img_error:
             with st.container(key="img_err"):  # 촬영 버튼 스크립트가 이 표시를 보고 다시 올리기를 멈춘다
                 st.error(ss.img_error)
-        source = st.segmented_control("입력 방법", ["📷 사진 찍기", "🖼️ 파일", "🧪 샘플 배너"],
-                                      default="📷 사진 찍기", key="img_source", label_visibility="collapsed")
+        sources = ["📷 사진 찍기"] * PHONE + ["🖼️ 파일", "🧪 샘플 배너"]
+        # 고른 버튼을 다시 눌러 선택이 풀리면 맨 앞의 방법을 쓴다
+        source = st.segmented_control("입력 방법", sources, default=sources[0], key="img_source",
+                                      label_visibility="collapsed") or sources[0]
         if source == "🖼️ 파일":
             up = st.file_uploader("광고 이미지", type=["png", "jpg", "jpeg", "webp"], key=f"up{ss.cam_key}")
             if up and hashlib.sha1(up.getvalue()).hexdigest() != ss.img_hash:
@@ -349,7 +353,7 @@ with page("image"):
                 with st.spinner("규정을 찾고 판정하는 중… (10~20초)"):
                     ss.image_result = run(engine.judge_image, rd, blocks)
                 st.rerun()
-            if c2.button("다시 찍기", width="stretch"):
+            if c2.button("다시 찍기" if PHONE else "다시 올리기", width="stretch"):
                 reset_image()
                 st.rerun()
         if kept_text:
@@ -368,7 +372,7 @@ with page("image"):
             if b1.button("글자 다시 고치기", width="stretch"):
                 ss.image_result = None
                 st.rerun()
-            if b2.button("새로 찍기", width="stretch"):
+            if b2.button("새로 찍기" if PHONE else "새로 올리기", width="stretch"):
                 reset_image()
                 st.rerun()
         with right:
